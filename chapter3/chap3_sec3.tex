@@ -1,0 +1,123 @@
+\section{Nền tảng phần cứng}
+\subsection{Vi điều khiển và Gateway}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{chapter4/image/arduino pro mini.png}
+    \caption{Arduino Pro Mini. [Nguồn: \protect\url{https://th.bing.com/th/id/R.d316e7af0de379fb6ffc8c5ccb1891bc?rik=rciYeo\%2bPzJdVUQ&pid=ImgRaw&r=0}]}
+    \label{fig:arduino_pro_mini_ch4}
+\end{figure}
+\textbf{Arduino Pro Mini:} 
+
+Là một bo mạch vi điều khiển nhỏ gọn dựa trên vi mạch ATmega328P (như hình \ref{fig:arduino_pro_mini_ch4}).
+Các thông của chip ATmega328P bao gồm: 
+\newpage
+\begin{longtable}{|p{4.2cm}|p{9.8cm}|}
+\caption{Thông số kỹ thuật của vi điều khiển ATmega328P}
+\label{tab:atmega328p_specs} \\
+\hline
+\textbf{Hạng mục} & \textbf{Thông số} \\
+\hline
+Kiến trúc & AVR 8-bit RISC, 131 lệnh, đa số chạy 1 chu kỳ \\
+\hline
+Hiệu năng & Tối đa \textbf{16 MIPS ở 16 MHz} \\
+\hline
+Flash & \textbf{32 KB} In-System Self-Programmable Flash \\
+\hline
+EEPROM & \textbf{1 KB} \\
+\hline
+SRAM & \textbf{2 KB} \\
+\hline
+Thanh ghi & 32 $\times$ 8-bit general purpose registers \\
+\hline
+I/O & \textbf{23 chân I/O lập trình được} \\
+\hline
+Timer/Counter & 2 bộ 8-bit, 1 bộ 16-bit \\
+\hline
+PWM & \textbf{6 kênh PWM} \\
+\hline
+ADC & ADC 10-bit, \textbf{8 kênh} trên gói TQFP/QFN/MLF \\
+\hline
+Giao tiếp & USART, SPI, I$^2$C/TWI \\
+\hline
+Điện áp hoạt động & \textbf{2.7 V -- 5.5 V} \\
+\hline
+Xung nhịp & 0--8 MHz ở 2.7--5.5 V; 0--16 MHz ở 4.5--5.5 V \\
+\hline
+Nhiệt độ & \textbf{--40$^\circ$C đến +125$^\circ$C} bản automotive \\
+\hline
+Package & 32-lead TQFP hoặc 32-pad QFN/MLF \\
+\hline
+Tiêu thụ điện & Active: khoảng \textbf{1.5 mA @ 3 V, 4 MHz}; Power-down: khoảng \textbf{1 $\mu$A @ 3 V} \\
+\hline
+Tính năng khác & Watchdog timer, analog comparator, brown-out detection, reset, 6 chế độ sleep \\
+\hline
+\end{longtable}
+
+Với ưu điểm tiêu thụ năng lượng thấp, kích thước tối giản và giá thành rẻ, Arduino Pro Mini rất phù hợp để làm các node cảm biến . Dù tài nguyên phần cứng (bộ nhớ RAM, Flash) có phần hạn chế, bo mạch này vẫn đáp ứng tốt yêu cầu đọc dữ liệu từ các cảm biến định kỳ và điều khiển các thiết bị chấp hành cơ bản.
+\newpage
+\textbf{ESP32:}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{chapter3/imagee/esp32.png}
+    \caption{ESP32. [Nguồn: https://esp32.implrust.com/esp32-intro/images/ESP32-DevKit-V1-Pinout-Diagram.png]}
+    \label{fig:esp32_ch4}
+\end{figure}
+Là dòng vi điều khiển đa nhân mạnh mẽ (hình \ref{fig:esp32_ch4}) được tích hợp sẵn kết nối Wi-Fi và Bluetooth. Các thông số kỹ thuật chính của dòng chip ESP32 bao gồm:
+
+\begin{longtable}{|p{4.2cm}|p{9.8cm}|}
+\caption{Thông số kỹ thuật của vi điều khiển ESP32}
+\label{tab:esp32_specs} \\
+\hline
+\textbf{Hạng mục} & \textbf{Thông số} \\
+\hline
+Dòng chip & \textbf{ESP32 Series} \\
+\hline
+Loại & SoC \textbf{Wi-Fi + Bluetooth + Bluetooth LE} \\
+\hline
+CPU & Xtensa\textsuperscript{\textregistered} \textbf{32-bit LX6}, 1 hoặc 2 nhân \\
+\hline
+Tốc độ CPU & Tối đa \textbf{240 MHz} \\
+\hline
+Wi-Fi & 802.11 b/g/n, 2.4 GHz, tối đa \textbf{150 Mbps} \\
+\hline
+Bluetooth & Bluetooth v4.2 BR/EDR và Bluetooth LE \\
+\hline
+ROM & \textbf{448 KB} \\
+\hline
+SRAM & \textbf{520 KB} \\
+\hline
+RTC SRAM & \textbf{16 KB} \\
+\hline
+GPIO & Tối đa \textbf{34 GPIO} \\
+\hline
+ADC & \textbf{12-bit SAR ADC}, tối đa 18 kênh \\
+\hline
+DAC & \textbf{2 kênh 8-bit} \\
+\hline
+Touch sensor & \textbf{10 kênh cảm ứng} \\
+\hline
+Giao tiếp & SPI, I$^2$C, I$^2$S, UART, SDIO, Ethernet MAC, TWAI/CAN, PWM \\
+\hline
+Điện áp hoạt động & \textbf{2.3 V -- 3.6 V}, khuyến nghị 3.3 V \\
+\hline
+Dòng nguồn khuyến nghị & \textbf{$\ge$ 500 mA} \\
+\hline
+Tiết kiệm điện & Deep-sleep khoảng \textbf{10 $\mu$A} \\
+\hline
+Bảo mật & Secure Boot, Flash Encryption, AES, SHA-2, RSA, RNG \\
+\hline
+Package & QFN \textbf{5$\times$5 mm} hoặc \textbf{6$\times$6 mm} \\
+\hline
+\end{longtable}
+
+Trong hệ thống, ESP32 đóng vai trò là Gateway, tiếp nhận dữ liệu từ các node Arduino Pro Mini thông qua LoRa, xử lý và đóng gói dữ liệu để định tuyến lên nền tảng đám mây. Khả năng kết nối Internet linh hoạt giúp ESP32 trở thành cầu nối lý tưởng giữa mạng nội bộ và hệ thống máy chủ trung tâm.
+
+\subsection{Nguyên lý hoạt động của các cảm biến}
+Hệ thống sử dụng đa dạng các loại cảm biến để giám sát môi trường vi khí hậu và điều kiện thủy canh:
+\begin{itemize}
+    \item \textbf{Cảm biến pH:} Đo độ axit hoặc kiềm của dung dịch dựa trên sự chênh lệch điện thế giữa điện cực đo và điện cực chuẩn. Khi nhúng vào dung dịch thủy canh, cảm biến trả về tín hiệu điện áp tỷ lệ với nồng độ ion H$^+$, từ đó vi điều khiển sẽ đọc qua bộ ADC và quy đổi ra giá trị pH.
+    \item \textbf{Cảm biến TDS:} Đo tổng chất rắn hòa tan dựa trên độ dẫn điện (EC) của dung dịch. Các ion muối hòa tan trong nước làm tăng khả năng dẫn điện. Cảm biến đo điện trở giữa các điện cực, qua đó đánh giá nồng độ dinh dưỡng theo đơn vị ppm (parts per million).
+    \item \textbf{Cảm biến CO2:} Thường sử dụng công nghệ quang phổ hồng ngoại không phân tán (NDIR). Phân tử khí CO2 hấp thụ tia hồng ngoại ở một dải bước sóng cụ thể. Sự suy giảm cường độ tia hồng ngoại truyền tới bộ thu tỉ lệ thuận với nồng độ CO2 trong không khí.
+    \item \textbf{Cảm biến Nhiệt độ và Độ ẩm:} Thường tích hợp một điện trở nhiệt (thermistor) để đo nhiệt độ và một phần tử đo độ ẩm điện dung. Sự thay đổi của vi khí hậu làm thay đổi điện trở/điện dung; vi mạch tích hợp trong cảm biến sẽ số hóa tín hiệu này trước khi truyền đến vi điều khiển.
+    \item \textbf{Cảm biến Ánh sáng:} Hoạt động dựa trên hiện tượng quang điện. Khi ánh sáng chiếu vào phần tử cảm quang, năng lượng ánh sáng làm phát sinh dòng điện rất nhỏ hoặc làm thay đổi đặc tính điện của linh kiện bán dẫn. Dòng điện này tỉ lệ với cường độ ánh sáng. Sau đó sẽ khuếch đại, chuyển đổi ADC và tính ra giá trị độ rọi theo đơn vị lux
+\end{itemize}

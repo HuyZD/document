@@ -1,0 +1,45 @@
+Chương này trình bày thiết kế phần mềm và triển khai hệ thống kiểm soát chất lượng không khí trong căn hộ chung cư sử dụng cây trồng trong nhà. Hệ thống được thiết kế theo kiến trúc nhiều lớp gồm lớp cảm biến - chấp hành, lớp truyền thông LoRa, lớp gateway, lớp nền tảng IoT và lớp ứng dụng người dùng. Cách tổ chức này kế thừa hướng tiếp cận của các hệ thống IAQ tích hợp IoT: đo thông số môi trường theo thời gian thực, phân tích dữ liệu trên gateway hoặc cloud, sau đó điều khiển thiết bị nhằm duy trì điều kiện phù hợp cho con người và cây trồng.
+
+Mã nguồn triển khai được quản lý trong \href{https://github.com/HuyZD/GiangVanHuy-DATN-T6-2026}{kho GitHub của đề tài}. Trong đó, firmware node Arduino Pro Mini được đặt tại \href{https://github.com/HuyZD/GiangVanHuy-DATN-T6-2026/tree/main/Code/Firmware}{thư mục Code/Firmware}, mã nguồn gateway ESP32 đặt tại \href{https://github.com/HuyZD/GiangVanHuy-DATN-T6-2026/tree/main/Code/Gateway}{thư mục Code/Gateway}, và ứng dụng Flutter đặt tại \href{https://github.com/HuyZD/GiangVanHuy-DATN-T6-2026/tree/main/Code/Software}{thư mục Code/Software}. Các đường dẫn này là cơ sở đối chiếu cho phần mô tả thuật toán, cấu trúc thư mục và quá trình triển khai phần mềm trong chương này.
+
+\section{Kiến trúc tổng thể}
+\label{sec:architecture}
+
+\begin{figure}[h!]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.15\textwidth,height=0.9\textheight,keepaspectratio]{chart/tongquanht.pdf}}
+    \caption{Lưu đồ hoạt động tổng quát hệ thống}
+    \label{fig:tongquan_data_control_flow}
+\end{figure}
+\textbf{Giải thích lưu đồ trên hình \ref{fig:tongquan_data_control_flow}}:
+
+Ứng dụng Flutter Smart Farm là giao diện người dùng trên điện thoại. Người dùng dùng app để xem dữ liệu cảm biến theo thời gian thực, bật/tắt thiết bị, chuyển chế độ Auto/Manual và thay đổi các ngưỡng điều khiển.
+
+ThingsBoard Cloud là nền tảng trung tâm của hệ thống. Nó lưu dữ liệu telemetry từ gateway gửi lên, quản lý shared attributes như ngưỡng cảm biến hoặc chế độ auto, đồng thời làm trung gian truyền lệnh điều khiển từ app xuống gateway.
+
+ESP32 Gateway đóng vai trò cầu nối giữa Internet và mạng LoRa nội bộ. Gateway kết nối ThingsBoard bằng MQTT, sau đó chuyển dữ liệu/lệnh giữa ThingsBoard và node Arduino qua LoRa.
+
+Arduino Pro Mini Node là node cảm biến và điều khiển tại khu vực trồng cây/phòng. Node đọc dữ liệu từ các cảm biến, gửi dữ liệu về gateway qua LoRa, đồng thời nhận lệnh từ gateway để điều khiển relay hoặc điều hòa hồng ngoại.
+
+Cảm biến gồm pH, TDS, CO2, ánh sáng, nhiệt độ và độ ẩm. Các cảm biến cung cấp dữ liệu môi trường và dung dịch thủy canh cho node Arduino.
+
+Thiết bị chấp hành gồm relay và điều hòa IR. Relay có thể dùng để bật/tắt đèn, quạt hoặc thiết bị điện khác; điều hòa được điều khiển bằng tín hiệu hồng ngoại.
+
+\section{Sơ đồ tuần tự luồng dữ liệu và điều khiển của hệ thống}
+\begin{figure}[h!]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.15\textwidth,height=0.9\textheight,keepaspectratio]{chart/tongquan.pdf}}
+    \caption{Lưu đồ luồng dữ liệu và điều khiển hệ thống}
+    \label{fig:tongquan_flowchart}
+\end{figure}
+
+
+Luồng trong hình \ref{fig:tongquan_flowchart} mô tả quá trình truyền dữ liệu và điều khiển của hệ thống.
+
+Đầu tiên, ứng dụng Flutter đăng nhập vào ThingsBoard để lấy JWT token, sau đó đăng ký WebSocket để nhận dữ liệu cảm biến theo thời gian thực. Gateway ESP32 cũng kết nối với ThingsBoard bằng MQTT thông qua device token.
+
+Trong quá trình giám sát, gateway gửi lệnh "read" qua LoRa để yêu cầu node Arduino đọc dữ liệu cảm biến. Node đọc các giá trị pH, TDS, CO2, ánh sáng, nhiệt độ, độ ẩm; nếu đang ở chế độ tự động thì node cũng xử lý điều khiển relay hoặc điều hòa. Sau đó node gửi gói telemetry về gateway qua LoRa. Gateway phân tích gói dữ liệu và gửi lên ThingsBoard dưới dạng MQTT telemetry JSON. ThingsBoard tiếp tục đẩy dữ liệu realtime về app qua WebSocket.
+
+Khi người dùng thay đổi cấu hình như ngưỡng cảm biến hoặc chế độ Auto/Manual, app cập nhật shared attributes lên ThingsBoard. ThingsBoard gửi thay đổi này xuống gateway qua MQTT, gateway chuyển tiếp xuống node bằng lệnh config và node phản hồi ACK
+
+Khi người dùng bật/tắt relay, app gửi RPC lên ThingsBoard. ThingsBoard chuyển RPC xuống gateway, gateway gửi lệnh LoRa đến node, node điều khiển relay và trả về ACK. Gateway sau đó phản hồi lại ThingsBoard rằng lệnh đã được xác nhận.

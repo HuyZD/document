@@ -1,0 +1,71 @@
+﻿\section{Kiểm thử khối nguồn}
+Mục tiêu của kiểm thử khối nguồn là xác nhận các mức điện áp cấp cho node hoạt động ổn định, không gây nóng bất thường và không làm ảnh hưởng đến vi điều khiển, module LoRa, cảm biến và relay.
+\newpage
+\begin{longtable}{|p{1.6cm}|p{4.2cm}|p{4.2cm}|p{3.8cm}|}
+\caption{Kết quả kiểm thử khối nguồn}
+\label{tab:power_test_results} \\
+\hline
+\textbf{Mã test} & \textbf{Nội dung} & \textbf{Kết quả mong muốn} & \textbf{Kết quả đạt được} \\
+\hline
+P1 & Cấp nguồn adapter 12VDC cho node. & Mạch không nóng, không chập và LED báo nguồn hoạt động. & Đạt, node khởi động ổn định. \\
+\hline
+P2 & Đo đầu ra khối hạ áp 5V. & Điện áp xấp xỉ 5V và đủ cấp cho Arduino Pro Mini, relay và cảm biến. & Đạt, điện áp 5V ổn định trong quá trình đo. \\
+\hline
+P3 & Đo điện áp 3.3V cấp cho LoRa . & Điện áp xấp xỉ 3.3V, không vượt giới hạn của module LoRa. & Đạt, LoRa hoạt động ổn định khi truyền nhận. \\
+\hline
+P4 & Kiểm tra bật/tắt nguồn LoRa , cảm biến và relay bằng tín hiệu điều khiển. & Đường cấp nguồn có/mất nguồn đúng theo lệnh. & Đạt, nguồn 3.3V, 5V và 12V đều hoạt động đúng. \\
+\hline
+
+\end{longtable}
+
+\section{Kiểm thử cảm biến}
+Kiểm thử cảm biến được thực hiện để xác nhận node đọc được đầy đủ các đại lượng môi trường và dung dịch thủy canh. Các giá trị đo được quan sát trên ứng dụng Flutter và đối chiếu với sự thay đổi điều kiện kiểm thử.
+
+\begin{longtable}{|p{1.6cm}|p{4.2cm}|p{4.2cm}|p{3.8cm}|}
+\caption{Kết quả kiểm thử cảm biến}
+\label{tab:sensor_test_results} \\
+\hline
+\textbf{Mã test} & \textbf{Nội dung} & \textbf{Kết quả mong muốn} & \textbf{Kết quả đạt được} \\
+\hline
+S1 & Đọc nhiệt độ và độ ẩm. & Có giá trị hợp lý, thay đổi khi bật quạt hoặc điều hòa. & Đạt, dữ liệu thay đổi theo điều kiện môi trường. \\
+\hline
+S2 & Đọc CO$_2$. & CO$_2$ có giá trị hợp lý trong điều kiện bình thường. & Đạt, giá trị CO$_2$ hiển thị trên app và ThingsBoard. \\
+\hline
+S3 & Tạo nguồn CO$_2$ bằng nến trong hộp mô phỏng. & Giá trị CO$_2$ tăng khi không gian kín có nguồn CO$_2$. & Đạt, nồng độ CO$_2$ tăng rõ trong hộp kín. \\
+\hline
+S4 & Đọc cảm biến ánh sáng. & Giá trị tăng khi chiếu sáng và giảm khi che tối. & Đạt, giá trị lux phản ứng đúng với điều kiện sáng/tối. \\
+\hline
+S5 & Đọc TDS trong dung dịch dinh dưỡng. & Giá trị thay đổi khi thay đổi nồng độ dung dịch. & Đạt, dữ liệu TDS ổn định sau khi lấy mẫu trung bình. \\
+\hline
+S6 & Đọc pH với dung dịch tăng/giảm pH. & Giá trị thay đổi theo dung dịch pH khác nhau. & Đạt, pH thay đổi theo dung dịch kiểm thử. \\
+\hline
+\end{longtable}
+\textbf{Video minh họa  giảm pH dung dịch:}
+\href{https://drive.google.com/file/d/1iz4tjlvGU3dw01owIlutCnYMvBxWhjiC/view?usp=sharing}
+{\textit{Video  giảm pH dung dịch}}.\\
+\textbf{Video minh họa  tăng pH dung dịch:}
+\href{https://drive.google.com/file/d/1PAiqE0yLm9EYJ2ciHZtT9Fwk_B7ZaiDD/view?usp=sharing}
+{\textit{Video  tăng pH dung dịch}}.
+\section{Kiểm thử truyền thông LoRa}
+Kiểm thử truyền thông LoRa nhằm xác nhận kênh truyền giữa node Arduino Pro Mini và gateway ESP32 hoạt động hai chiều: gateway gửi lệnh xuống node, node phản hồi dữ liệu hoặc trạng thái thực thi lệnh.
+
+\begin{longtable}{|p{1.6cm}|p{4.2cm}|p{4.2cm}|p{3.8cm}|}
+\caption{Kết quả kiểm thử truyền thông LoRa}
+\label{tab:lora_test_results} \\
+\hline
+\textbf{Mã test} & \textbf{Nội dung} & \textbf{Kết quả mong muốn} & \textbf{Kết quả đạt được} \\
+\hline
+L1 & Gateway gửi lệnh \textbf{sensor}. & Node nhận được lệnh đọc cảm biến. & Đạt, node thực hiện chu trình đọc cảm biến. \\
+\hline
+L2 & Node gửi telemetry về gateway. & Gateway nhận đúng gói tin và tách được các trường dữ liệu. & Đạt, gateway parse được dữ liệu cảm biến. \\
+\hline
+L3 & Gateway gửi lệnh \textbf{config}. & Node cập nhật ngưỡng và phản hồi \textbf{ack}. & Đạt, cấu hình được cập nhật trên node. \\
+\hline
+L4 & Gateway gửi lệnh relay. & Node bật/tắt relay và phản hồi \textbf{ack}. & Đạt, relay đổi trạng thái đúng lệnh. \\
+
+\hline
+L6 & Gửi hoặc nhận gói tin sai định dạng. 
+& Gateway bỏ qua dữ liệu không hợp lệ và ghi log lỗi. 
+& Đạt, gateway không gửi telemetry sai lên ThingsBoard. \\
+\hline
+\end{longtable}

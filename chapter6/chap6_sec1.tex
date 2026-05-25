@@ -1,0 +1,15 @@
+﻿{\raggedright\textbf{Những công việc đã thực hiện trong khóa luận}}
+
+Khóa luận đã nghiên cứu và phát triển một nguyên mẫu hệ thống kiểm soát chất lượng không khí trong căn hộ chung cư có tích hợp cây trồng thủy canh và công nghệ IoT. Hệ thống được tổ chức theo kiến trúc nhiều lớp gồm node Arduino Pro Mini, liên kết LoRa 433 MHz, gateway ESP32, nền tảng ThingsBoard và ứng dụng Flutter. Cách tổ chức này phù hợp với điều kiện căn hộ vì node có thể đặt gần cây và khu vực đo, gateway đặt ở vị trí có Wi-Fi ổn định, còn người dùng theo dõi/điều khiển qua app.
+
+Các kết quả chính đã đạt được gồm:
+\begin{itemize}
+    \item Thiết kế node cảm biến đọc được sáu thông số: TDS, pH, nhiệt độ, độ ẩm, CO$_2$ và ánh sáng.
+    \item Xây dựng cơ chế truyền dữ liệu không dây giữa node và gateway bằng LoRa, sử dụng gói telemetry dạng nhãn--giá trị để gateway dễ phân tích.
+    \item Phát triển gateway ESP32 để yêu cầu node đo dữ liệu định kỳ, phân tích gói LoRa, gửi telemetry lên ThingsBoard và nhận RPC/shared attributes từ cloud.
+    \item Chuẩn hóa mô hình dữ liệu ThingsBoard với telemetry \textbf{TEMPERATURE}, \textbf{HUMIDITY}, \textbf{PH}, \textbf{TDS}, \textbf{CO2}, \textbf{LIGHT}, \textbf{RSSI}, \textbf{RL1}, \textbf{RL2} và các shared attributes cấu hình ngưỡng.
+    \item Xây dựng ứng dụng Flutter để đăng nhập ThingsBoard, xem dữ liệu realtime, chuyển Auto/Manual, điều khiển relay, cấu hình ngưỡng và gửi cảnh báo Telegram.
+    \item Triển khai điều khiển hai relay và điều khiển điều hòa bằng mã hồng ngoại theo nhiệt độ đặt trong khoảng 17--30 $^\circ$C hoặc lệnh tắt.
+\end{itemize}
+
+Kết quả triển khai cho thấy hệ thống có thể giám sát môi trường trong nhà, hỗ trợ chăm sóc cây trồng thủy canh và thực hiện điều khiển thiết bị từ xa. Kiến trúc node--gateway--cloud--app giúp tách biệt rõ phần đo lường, truyền thông, lưu trữ và giao diện người dùng. Tuy nhiên, để đánh giá hiệu quả cải thiện IAQ ở mức định lượng, hệ thống cần được kiểm thử trong thời gian dài hơn, với cảm biến được hiệu chuẩn, nhiều điều kiện thông gió khác nhau và các thông số bổ sung như VOC hoặc bụi mịn.

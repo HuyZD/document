@@ -1,0 +1,81 @@
+\section{Các chuẩn và giao thức truyền thông}
+\subsection{Mạng diện rộng công suất thấp LoRa}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapter3/imagee/lora.png}
+    \caption{Mô hình truyền thông LoRa. [Nguồn: https://viettuans.vn/cong-nghe-lora-la-gi]}
+    \label{fig:lora}
+\end{figure}
+\textbf{Khái niệm và Nguyên lý hoạt động : }
+LoRa (Long Range Radio) là công nghệ truyền tải dữ liệu không dây tầm xa (lên đến hàng chục km) mà không cần thiết bị khuếch đại công suất, nổi bật với khả năng tiết kiệm năng lượng tiêu thụ hiệu quả.Hình \ref{fig:lora} cho thấy vị trí của LoRa trong hệ sinh thái IoT, thường được sử dụng để kết nối các thiết bị cảm biến ở rìa (edge devices) với trạm gốc (gateway) trước khi dữ liệu được chuyển tiếp lên đám mây để xử lý và phân tích.
+Cơ chế hoạt động: Nền tảng của LoRa dựa trên kỹ thuật điều chế Chirp Spread Spectrum (CSS). Dữ liệu được chia nhỏ bằng các xung tần số cao và mã hóa theo các chuỗi tín hiệu hình sin (chirp signal - bao gồm up-chirp tăng dần và down-chirp giảm dần theo thời gian) trước khi truyền đi qua anten. Kỹ thuật này cho phép tín hiệu LoRa duy trì độ chính xác cao, chống nhiễu tốt và truyền đi xa ngay cả khi cường độ tín hiệu thấp hơn cả độ nhiễu của môi trường xung quanh.
+Tại khu vực Châu Á, dải băng tần hoạt động của LoRa là 430MHz, trong khi ở Mỹ là 915MHz
+
+
+\textbf{Ưu điểm vượt trội :}
+\begin{itemize}
+    \item Phạm vi truyền rất xa: Có thể đạt khoảng cách truyền hơn 15km trong môi trường mở và hoạt động mạnh mẽ, duy trì tín hiệu tốt cả trong môi trường đô thị dày đặc nhà cửa.
+    \item Tiêu thụ điện năng cực thấp: Đây là ưu điểm lớn nhất, giúp tuổi thọ pin của các thiết bị đo đạc (cảm biến) có thể kéo dài lên đến 10 năm, tiết kiệm chi phí thay thế.
+    \item Bảo mật và Dung lượng lớn: Tích hợp mã hóa đầu cuối AES128 đảm bảo toàn vẹn dữ liệu. Ngoài ra, mỗi trạm gốc có khả năng thu thập và xử lý hàng triệu dữ liệu cho hoạt động phân tích.
+
+    \item Tiêu chuẩn hóa: Là một giao thức mạng mở, cho phép triển khai mạng lưới thiết bị IoT nhanh chóng ở khắp mọi nơi với chi phí thấp.
+\end{itemize}
+
+
+\textbf{Hạn chế của công nghệ LoRa: }
+Không phù hợp với dữ liệu lớn: Tốc độ truyền dữ liệu của LoRa chậm, độ trễ cao và giới hạn tải trọng chỉ ở mức 100 byte cho mỗi lần gửi.
+
+
+
+\subsection{Giao thức MQTT }
+Gateway ESP32 sử dụng kết nối mạng Wi-Fi để truy cập Internet và ứng dụng giao thức MQTT (Message Queuing Telemetry Transport) để trao đổi luồng dữ liệu với máy chủ.  
+
+\textbf{Khái niệm và Đặc điểm cốt lõi : }
+MQTT (Message Queuing Telemetry Transport) là một giao thức nhắn tin tiêu chuẩn được thiết kế cực kỳ nhẹ, hoạt động dựa trên mô hình publish/subscribe (xuất bản/đăng ký) .
+Giao thức này là giải pháp lý tưởng để kết nối các thiết bị IoT từ xa (như cảm biến) trong điều kiện tài nguyên bị hạn chế và băng thông mạng thấp.
+
+\textbf{Cơ chế hoạt động : }
+Hệ thống MQTT dựa trên hai thành phần chính: Client (Máy khách) và Broker (Máy chủ trung gian).
+Quá trình hoạt động trải qua 4 giai đoạn: kết nối, xác thực, giao tiếp và kết thúc. Nó sử dụng kết nối TCP/IP, với cổng 1883 cho giao tiếp thông thường và cổng 8883 cho giao tiếp được mã hóa (SSL/TLS).
+Cách thức truyền nhận dữ liệu: Máy khách có thể thực hiện các lệnh publish (gửi dữ liệu) hoặc subscribe (nhận dữ liệu) thông qua các Chủ đề (Topic). Các chủ đề này được tổ chức theo cấu trúc hình cây phân cấp (sử dụng dấu gạch chéo /), cho phép định tuyến luồng thông tin một cách thông minh và linh hoạt.
+\cite{mesidas_mqtt}
+\subsection{Giao thức giao tiếp HTTP REST API và RPC}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapter3/imagee/HTTP.png}
+    \caption{Mô hình hoạt động của REST API . Nguồn: Piscine / Getty Images}
+    \label{fig:http}
+\end{figure}
+
+API (Application Programming Interface - Giao diện lập trình ứng dụng) là tập hợp các quy tắc và cơ chế cho phép các phần mềm độc lập giao tiếp và tương tác với nhau.
+
+REST (Representational State Transfer) là một kiểu kiến trúc phần mềm (architectural style) được thiết kế đặc biệt cho các ứng dụng mạng phân tán. Một API tuân thủ đầy đủ các tiêu chuẩn và ràng buộc của kiến trúc REST được gọi là RESTful API.
+
+HTTP REST API là giao diện lập trình ứng dụng vận hành dựa trên kiến trúc REST, sử dụng giao thức truyền tải siêu văn bản HTTP (Hypertext Transfer Protocol) làm tiêu chuẩn giao tiếp chính giữa Hệ thống máy khách (Client) và Hệ thống máy chủ (Server).
+
+Hình \ref{fig:http} mô tả mô hình hoạt động của REST API, trong đó client gửi các yêu cầu HTTP như GET, POST, PUT và DELETE đến server thông qua REST API. Server sẽ xử lý yêu cầu, sau đó trả dữ liệu phản hồi về cho client dưới dạng JSON, XML hoặc HTML. REST API đóng vai trò trung gian giúp các thiết bị và ứng dụng giao tiếp với nhau qua Internet.
+
+Trong kiến trúc phần mềm của đề tài, giao thức HTTP đóng vai trò cốt lõi trong việc kết nối ứng dụng di động Flutter với nền tảng ThingsBoard. Việc giao tiếp này được thực hiện thông qua sự kết hợp linh hoạt giữa hai cơ chế: REST API cho các tác vụ quản lý dữ liệu và RPC (Remote Procedure Call) cho các tác vụ điều khiển thiết bị phần cứng.
+
+Cụ thể, với kiến trúc định hướng tài nguyên (REST), ứng dụng di động sử dụng các phương thức HTTP (như GET, POST) để thực hiện các truy vấn dữ liệu cốt lõi, bao gồm: gửi thông tin xác thực để nhận về chuỗi khóa bảo mật JWT (JSON Web Token), tải các cấu hình thiết bị dùng chung (shared attributes), và truy xuất dữ liệu lịch sử đo đạc của các cảm biến từ cơ sở dữ liệu đám mây. 
+
+Song song đó, đối với các tác vụ yêu cầu can thiệp trực tiếp vào phần cứng (RPC - Gọi thủ tục từ xa), kiến trúc chuyển sang định hướng hành động. Khi người dùng thao tác trên ứng dụng (ví dụ: bật/tắt rơ-le), hệ thống sẽ khởi tạo một yêu cầu HTTP POST chứa lệnh điều khiển (RPC payload) gửi tới nền tảng ThingsBoard. Nền tảng này sau đó đóng vai trò định tuyến, chuyển tiếp gói tin lệnh xuống vi điều khiển để giải mã và kích hoạt các hàm thực thi tương ứng ở cấp độ phần cứng vật lý.
+
+Sự phân chia nhiệm vụ đa dạng giữa các cơ chế và giao thức này giúp kiến trúc hệ thống được tối ưu hóa toàn diện: Nếu như MQTT được sử dụng để duy trì luồng kết nối liên tục và cập nhật dữ liệu cảm biến theo thời gian thực (real-time), thì trên nền tảng HTTP, REST API tỏ ra xuất sắc cho các tác vụ truy vấn dữ liệu độc lập (one-time request), còn cơ chế RPC đảm bảo tính chính xác và độ trễ thấp cho các luồng điều khiển thiết bị.
+
+\subsection{Giao thức WebSocket}
+\textbf{Khái niệm và Đặc điểm:}
+WebSocket là một giao thức truyền thông cung cấp kênh giao tiếp hai chiều toàn thời gian (full-duplex) thông qua một kết nối TCP duy nhất. Khác với mô hình yêu cầu/phản hồi (request/response) truyền thống của HTTP nơi máy khách (client) phải liên tục gửi yêu cầu để kiểm tra dữ liệu mới (polling), WebSocket cho phép duy trì một kết nối mở liên tục. Nhờ đó, máy chủ (server) có thể chủ động đẩy (push) dữ liệu về client ngay lập tức khi có sự kiện phát sinh, giúp giảm thiểu tối đa độ trễ mạng.
+
+\textbf{Vai trò trong hệ thống:}
+Trong kiến trúc phần mềm của đề tài, giao thức WebSocket được ứng dụng chuyên biệt để giải quyết bài toán hiển thị dữ liệu theo thời gian thực (real-time) trên ứng dụng di động Flutter. 
+
+Cụ thể, sau khi ứng dụng Flutter hoàn tất xác thực và lấy được khóa bảo mật thông qua HTTP REST API, nó sẽ thiết lập một luồng kết nối WebSocket với máy chủ ThingsBoard. Thông qua kênh này, ứng dụng sẽ đăng ký (subscribe) lắng nghe các luồng dữ liệu từ thiết bị vật lý. Mỗi khi Gateway ESP32 xuất bản (publish) một gói dữ liệu môi trường mới lên ThingsBoard bằng MQTT, nền tảng IoT này sẽ ngay lập tức định tuyến và đẩy dữ liệu đó thẳng về ứng dụng điện thoại qua kênh WebSocket. Sự phân chia nhiệm vụ rõ ràng: dùng HTTP cho các truy vấn độc lập và dùng WebSocket để nhận luồng dữ liệu sống (live-data) không chỉ giúp trải nghiệm người dùng phản hồi mượt mà, mà còn tiết kiệm đáng kể băng thông, năng lượng pin và tài nguyên hệ thống so với phương pháp truy vấn HTTP liên tục.
+
+\subsection{Giao tiếp cục bộ: RS485/UART, I2C, SPI}
+Để vi điều khiển giao tiếp tin cậy với các module và cụm cảm biến ngoại vi, hệ thống sử dụng các chuẩn kết nối cục bộ tiêu chuẩn:
+\begin{itemize}
+    \item \textbf{SPI (Serial Peripheral Interface):} Là chuẩn giao tiếp đồng bộ tốc độ cao theo cấu trúc master-slave, được sử dụng để kết nối Arduino Pro Mini với module vô tuyến LoRa. Dù đòi hỏi dùng nhiều đường tín hiệu (MOSI, MISO, SCK, CS), SPI đáp ứng được yêu cầu về băng thông rộng và tốc độ truyền dẫn nhanh của các chip RF.
+    \item \textbf{I2C (Inter-Integrated Circuit):} Giao thức đồng bộ sử dụng kiến trúc bus hai dây (SDA, SCL), cho phép kết nối nhiều cảm biến ngoại vi trên cùng một đường truyền. I2C được ứng dụng để lấy dữ liệu từ các cảm biến số học (như cảm biến ánh sáng, cảm biến CO2), qua đó tối ưu hóa số lượng chân GPIO cần thiết cho vi điều khiển.
+    \item \textbf{RS485/UART:} UART là giao thức truyền thông nối tiếp bất đồng bộ cơ bản. Trong khi đó, RS485 là tiêu chuẩn vật lý cho phép truyền tín hiệu vi sai, giúp gia tăng đáng kể khoảng cách truyền tải và khả năng chống nhiễu điện từ trường. Trong hệ thống, chip MAX485 được sử dụng để chuyển đổi tín hiệu UART từ vi điều khiển sang chuẩn RS485. Sự kết hợp này được thiết lập để giao tiếp tin cậy với các module như cảm biến nhiệt độ, độ ẩm chuẩn công nghiệp nhằm đảm bảo luồng dữ liệu ít sai số nhất.
+\end{itemize}

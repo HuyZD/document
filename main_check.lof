@@ -1,0 +1,36 @@
+\babel@toc {vietnamese}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Kiến trúc phần cứng tổng thể của node}}{15}{figure.caption.7}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Sơ đồ bố trí chân kết nối Arduino Pro Mini .}}{17}{figure.caption.8}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Sơ đồ khối nguồn của node.}}{19}{figure.caption.9}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Arduino Pro Mini .}}{20}{figure.caption.10}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Khối giao tiếp LoRa RA-02 và RS485.}}{21}{figure.caption.11}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Sơ đồ khối cảm biến của node.}}{22}{figure.caption.12}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Sơ đồ khối relay của node.}}{23}{figure.caption.13}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Sơ đồ khối mạch phát hồng ngoại của node.}}{24}{figure.caption.14}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Đoạn mã điều khiển tắt điều hòa.}}{25}{figure.caption.15}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Kết quả thiết kế và thi công mạch node.}}{25}{figure.caption.16}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Sơ đồ phần cứng và gateway thực tế.}}{26}{figure.caption.17}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Lưu đồ hoạt động tổng quát hệ thống}}{27}{figure.caption.18}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Lưu đồ luồng dữ liệu và điều khiển hệ thống}}{28}{figure.caption.19}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces cấu trúc thư mục mã nguồn firmware node.}}{30}{figure.caption.20}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Lưu đồ hoạt động tổng quát của node cảm biến}}{31}{figure.caption.21}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Ví dụ gói tin dữ liệu từ node gửi về gateway.}}{32}{figure.caption.22}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces các ngưỡng cảm biến và nhiệt độ điều hòa .}}{33}{figure.caption.23}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Lưu đồ xử lý telemetry tại gateway}}{35}{figure.caption.25}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Mô hình telemetry trên ThingsBoard}}{36}{figure.caption.27}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces Lưu đồ cập nhật cấu hình shared attributes xuống node}}{36}{figure.caption.29}%
+\contentsline {figure}{\numberline {4.10}{\ignorespaces shared attributes cấu hình trên ThingsBoard}}{37}{figure.caption.31}%
+\contentsline {figure}{\numberline {4.11}{\ignorespaces Lưu đồ RPC điều khiển relay}}{38}{figure.caption.33}%
+\contentsline {figure}{\numberline {4.12}{\ignorespaces RPC điều khiển relay trên Thingsboard}}{39}{figure.caption.35}%
+\contentsline {figure}{\numberline {4.13}{\ignorespaces Màn hình đăng nhập của ứng dụng}}{40}{figure.caption.36}%
+\contentsline {figure}{\numberline {4.14}{\ignorespaces Màn hình Sensor hiển thị dữ liệu node}}{41}{figure.caption.37}%
+\contentsline {figure}{\numberline {4.15}{\ignorespaces Màn hình màn hình lịch sử dữ liệu cảm biến}}{42}{figure.caption.38}%
+\contentsline {figure}{\numberline {4.16}{\ignorespaces Minh họa màn hình Actuator điều khiển relay và điều hòa}}{43}{figure.caption.39}%
+\contentsline {figure}{\numberline {4.17}{\ignorespaces Minh họa màn hình điều chỉnh ngưỡng cảm biến ở chế độ Manual và Auto}}{45}{figure.caption.40}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Màn hình ứng dụng hiển thị dữ liệu cảm biến}}{48}{figure.caption.41}%
+\addvspace {10\p@ }

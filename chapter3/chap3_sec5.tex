@@ -1,0 +1,36 @@
+\section{Nền tảng phần mềm và Cloud}
+\subsection{Kiến trúc IoT cơ bản}
+Kiến trúc của hệ thống giám sát và điều khiển tuân theo mô hình IoT ba lớp tiêu chuẩn: Lớp thiết bị biên (Node) -- Lớp trung chuyển (Gateway) -- Lớp đám mây (Cloud). Lớp thiết bị biên có nhiệm vụ trực tiếp thu thập thông số vật lý và kích hoạt các thiết bị chấp hành. Lớp Gateway đóng vai trò làm điểm hội tụ, thực hiện chức năng phiên dịch giao thức (từ mạng LoRa sang Wi-Fi/MQTT). Cuối cùng, lớp Cloud là trái tim của hệ thống, thực hiện lưu trữ lượng dữ liệu lớn, xử lý logic, phân tích trực quan hóa và cung cấp giao diện lập trình ứng dụng (API) cho phía người dùng.
+
+\subsection{Nền tảng ThingsBoard}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{chapter3/imagee/rulechain.png}
+    \caption{Mô hình rule chain trong ThingsBoard. }
+    \label{fig:rulechain}
+\end{figure}
+ThingsBoard là một nền tảng IoT đa dụng, hỗ trợ toàn diện các khâu quản lý danh tính thiết bị, thu thập và xử lý tín hiệu. Trong kiến trúc phần mềm của đề tài, ThingsBoard được vận hành xoay quanh ba khái niệm cốt lõi:
+\begin{itemize}
+    \item \textbf{Telemetry (Dữ liệu viễn trắc):} Là chuỗi dữ liệu có mốc thời gian (time-series) được gửi từ thiết bị (nhiệt độ, độ ẩm, CO2, mức pH...) lên nền tảng đám mây để theo dõi và kết xuất thành biểu đồ.
+    \item \textbf{Shared Attributes (Thuộc tính chia sẻ):} Là cơ chế để lưu trữ các biến trạng thái hoặc cấu hình chung (ví dụ: ngưỡng bật/tắt thiết bị, trạng thái chế độ Tự động/Thủ công). Khi ứng dụng có sự thay đổi cấu hình, ThingsBoard sẽ chủ động đồng bộ hóa các thuộc tính này xuống dưới Gateway.
+    \item \textbf{RPC (Remote Procedure Call - Gọi thủ tục từ xa):} Là cơ chế liên lạc phản hồi hai chiều, cho phép Cloud hoặc ứng dụng chủ động gửi một lệnh thực thi (chẳng hạn như bật/tắt rơ-le) xuống thiết bị phần cứng, đồng thời chờ tín hiệu báo nhận (ACK) xác nhận quá trình hoàn tất.
+\end{itemize}
+
+
+Trong hình \ref{fig:rulechain}, dữ liệu đầu vào sẽ qua trạm trung chuyển cốt lõi: message type switch.
+Đây là khối quan trọng nhất trong hình. Nó sẽ mở gói dữ liệu (message) ra xem "thể loại" của gói dữ liệu này là gì để ghi dữ liệu cho phù hợp:
+\begin{itemize}
+    
+
+\item  Nhánh Post attributes: Dữ liệu là các thuộc tính (ví dụ : shared attributes ). Nó được đẩy tới khối màu đỏ save attributes để lưu vào cơ sở dữ liệu.
+
+\item Nhánh Post telemetry: Dữ liệu là thông số đo đạc liên tục (telemetry). Nó được đẩy tới khối save time series để lưu thành chuỗi thời gian (phục vụ việc vẽ biểu đồ ).
+
+\item Nhánh RPC Request to Device: Đây chính là lệnh điều khiển từ App của gửi xuống. ThingsBoard nhận ra đây là lệnh yêu cầu phần cứng làm việc, nó lập tức đẩy tới khối rpc call request để đóng gói và gửi lệnh này thẳng xuống gateway.
+
+\item Nhánh RPC Request from Device: Đây là trường hợp  khi thiết bị phần cứng "gọi hàm ngược" lên Server để hỏi thông tin. Ở hệ thống này chỉ nối nó vào khối log (chỉ ghi chép lại vào nhật ký hệ thống chứ không xử lý gì thêm).
+
+\item Nhánh Other: Các loại dữ liệu lạ hoặc không xác định khác sẽ bị đẩy vào khối log để lưu lại nhằm mục đích gỡ lỗi (debug).
+\end{itemize}
+\subsection{Framework Flutter}
+Flutter là bộ công cụ phát triển giao diện người dùng (UI) mã nguồn mở do Google phát triển, cho phép lập trình viên biên dịch ra các ứng dụng gốc hoạt động trên đa nền tảng (Android, iOS) từ một cơ sở mã chung duy nhất. Ứng dụng di động dành cho hệ thống được xây dựng bằng Flutter nhằm tận dụng hiệu năng mượt mà, tính phản hồi nhanh và hệ sinh thái đồ họa phong phú. Ứng dụng này sẽ giao tiếp với máy chủ thông qua các điểm cuối REST API và kết nối WebSocket để vừa nhận luồng dữ liệu thời gian thực, vừa truyền tải các lệnh RPC điều khiển kịch bản tương tác.

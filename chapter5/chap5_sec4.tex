@@ -1,0 +1,141 @@
+﻿\section{Thiết kế ứng dụng Flutter}
+Ứng dụng Flutter được thiết kế để người dùng theo dõi trạng thái môi trường và điều khiển thiết bị từ điện thoại. App không kết nối trực tiếp với node mà làm việc thông qua ThingsBoard bằng HTTP API và WebSocket realtime. 
+
+Ứng dụng có các nhóm chức năng chính:
+\begin{itemize}
+    \item \textbf{Đăng nhập ThingsBoard:} app xác thực với ThingsBoard để lấy JWT token trước khi truy cập telemetry, shared attributes và RPC.
+    \item \textbf{Giám sát realtime:} app subscribe WebSocket của ThingsBoard để nhận latest telemetry và shared attributes, hiển thị dữ liệu trên giao diện.
+    \item \textbf{Điều khiển thủ công:} khi hệ thống ở chế độ Manual, người dùng có thể bật/tắt quạt, đèn và điều khiển điều hòa.
+    \item \textbf{Cấu hình ngưỡng:} khi hệ thống ở chế độ Auto, người dùng chỉnh các ngưỡng ánh sáng, CO$_2$, nhiệt độ, độ ẩm, TDS và pH bằng thanh trượt.
+    \item \textbf{Cảnh báo Telegram:} app kiểm tra dữ liệu mới so với ngưỡng và gửi tin nhắn cảnh báo khi giá trị vượt giới hạn.
+       \item \textbf{Xem lịch sử dữ liệu gần nhất:} Khi ấn vào cảm biến có thể xem được lịch sử dữ liệu gần nhất.
+\end{itemize}
+
+\subsection{Mô hình dữ liệu trong app}
+App sử dụng hai lớp dữ liệu chính là \textbf{Node} và \textbf{Device}. \textbf{Node} lưu tên node, danh sách cảm biến, danh sách thiết bị chấp hành, trạng thái \textbf{autoMode}, nhiệt độ  điều hòa và các ngưỡng .\textbf{Device} Id thiết bị, tên hiển thị, loại thiết bị, giá trị hiện tại, đơn vị đo và loại actuator nếu có.
+
+\begin{longtable}{|p{4.5cm}|p{4cm}|p{5.7cm}|}
+\caption{Mô hình dữ liệu chính trong ứng dụng Flutter}
+\label{tab:flutter_data_model} \\
+\hline
+\textbf{Thành phần app} & \textbf{Dữ liệu sử dụng} & \textbf{Vai trò} \\
+\hline
+\textbf{Node} & \textbf{id}, \textbf{name}, \textbf{sensors}, \textbf{actuators}, \textbf{autoMode}, \textbf{thresholds} & Đại diện cho một node giám sát/điều khiển trong hệ thống. \\
+\hline
+\textbf{Device} & \textbf{id}, \textbf{name}, \textbf{type}, \textbf{value}, \textbf{unit}, \textbf{actuatorType} & Đại diện cho cảm biến hoặc actuator hiển thị trên giao diện. \\
+\hline
+\textbf{ThingsboardService} & HTTP, WebSocket, RPC, shared attributes & Lớp dịch vụ kết nối app với ThingsBoard và Telegram. \\
+\hline
+\end{longtable}
+
+\subsection{Màn hình đăng nhập}
+Màn hình đăng nhập (hình \ref{fig:app_login}) là điểm vào của ứng dụng. Người dùng nhập email và mật khẩu. Sau khi đăng nhập thành công, app chuyển đến màn hình chi tiết node. 
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.25\textwidth]{chapter5/image/login.png}
+    \caption{Màn hình đăng nhập của ứng dụng}
+    \label{fig:app_login}
+\end{figure}
+
+\subsection{Màn hình Sensor}
+Màn hình Sensor (hình \ref{fig:app_sensor}) hiển thị các dữ liệu gồm TDS, pH, ánh sáng, CO$_2$, nhiệt độ và độ ẩm. Dữ liệu được cập nhật realtime từ ThingsBoard qua WebSocket. App ánh xạ telemetry từ cloud sang từng thẻ giao diện; ví dụ \textbf{TEMPERATURE} cập nhật thẻ nhiệt độ, \textbf{CO2} cập nhật thẻ CO$_2$, \textbf{LIGHT} cập nhật thẻ ánh sáng.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.25\textwidth]{chapter5/image/sensor.png}
+    \caption{Màn hình Sensor hiển thị dữ liệu node}
+    \label{fig:app_sensor}
+\end{figure}
+
+\subsection{Lịch sử dữ liệu cảm biến}
+Màn hình lịch sử dữ liệu cảm biến(hình \ref{fig:history_sensor}) cho phép người dùng xem lại các giá trị đo gần nhất của từng cảm biến trong node. Khi chọn một cảm biến ở màn hình Sensor, ứng dụng truy vấn dữ liệu telemetry đã lưu trên ThingsBoard và hiển thị theo thứ tự thời gian. Chức năng này giúp người dùng theo dõi sự thay đổi của môi trường, kiểm tra xu hướng tăng giảm của các thông số như nhiệt độ, độ ẩm, CO$_2$, pH và TDS.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.3\textwidth]{chapter5/image/history.png}
+    \caption{Màn hình màn hình lịch sử dữ liệu cảm biến}
+    \label{fig:history_sensor}
+\end{figure}
+\subsection{Màn hình Actuator và chế độ Manual}
+Màn hình Actuator hiển thị ba thiết bị gồm đèn, quạt và điều  (hình \ref{fig:app_actuator})  . App chỉ cho phép điều khiển actuator trực tiếp khi ở chế độ \textbf{Manual} .
+
+Khi người dùng nhấn \textbf{light} hoặc \textbf{fan}, app đổi trạng thái trên giao diện và gửi RPC tương ứng đến ThingsBoard. Gateway nhận RPC và truyền lệnh xuống node qua LoRa. Với điều hòa, app mở box riêng cho phép bật/tắt và tăng/giảm nhiệt độ đặt. Khi người dùng thay đổi nhiệt độ, app cập nhật shared attribute \textbf{airConditionerTemp}; khi tắt điều hòa, app gửi giá trị nhiệt độ -1 để node phát mã IR tắt điều hòa.
+
+
+\begin{figure}[h!]
+    \centering
+
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapter5/image/actuater.png}
+        \caption*{(a) Màn hình điều khiển actuator}
+    \end{minipage}
+    \hspace{0.04\textwidth}
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapter5/image/airconditionar.png}
+        \caption*{(b) Màn hình điều khiển điều hòa}
+    \end{minipage}
+
+    \caption{Minh họa màn hình Actuator điều khiển relay và điều hòa}
+    \label{fig:app_actuator}
+\end{figure}
+\newpage
+\subsection{Ánh xạ dữ liệu từ ThingsBoard sang giao diện}
+App Flutter ánh xạ telemetry và shared attributes theo bảng dưới đây. Việc dùng đúng khóa dữ liệu giúp tránh lỗi giao diện không cập nhật dù gateway đã gửi dữ liệu lên ThingsBoard.
+\newpage
+\begin{longtable}{|p{3.2cm}|p{4.5cm}|p{5.8cm}|}
+\caption{Ánh xạ dữ liệu ThingsBoard sang giao diện ứng dụng}
+\label{tab:thingsboard_app_mapping} \\
+\hline
+\textbf{Tag} & \textbf{Key} & \textbf{Cách hiển thị/xử lý} \\
+\hline
+TDS & \textbf{TDS} & Hiển thị ppm, cảnh báo khi ngoài khoảng \textbf{tds\_min}--\textbf{tds\_max}. \\
+\hline
+PH & \textbf{PH} & Hiển thị giá trị pH, cảnh báo khi ngoài khoảng \textbf{ph\_min}--\textbf{ph\_max}. \\
+\hline
+Ánh sáng & \textbf{LIGHT} & Hiển thị lux, so sánh với \textbf{light\_min} và \textbf{light\_max}. \\
+\hline
+CO$_2$ & \textbf{CO2} & Hiển thị ppm, cảnh báo khi vượt \textbf{co2\_max}. \\
+\hline
+Nhiệt độ & \textbf{TEMPERATURE} & Hiển thị $^\circ$C, cảnh báo khi vượt \textbf{temp\_max}. \\
+\hline
+Độ ẩm & \textbf{HUMIDITY} & Hiển thị \%, cảnh báo khi vượt \textbf{humidity\_max}. \\
+\hline
+Light, Fan & \textbf{RL1}, \textbf{RL2} & Chuẩn hóa 0/1 sang on/off để hiển thị trạng thái. \\
+\hline
+Chế độ & \textbf{autoMode} & Đồng bộ công tắc Auto/Manual trên app. \\
+\hline
+Điều hòa &  \textbf{airConditionerTemp} & Đồng bộ trạng thái bật/tắt và nhiệt độ điều hòa. \\
+\hline
+\end{longtable}
+
+\subsection{Cấu hình ngưỡng và cảnh báo}
+Trong tab Sensor, app hiển thị thêm nhóm điều khiển \textit{Sensor Threshold}(hình \ref{fig:app_threshold}). Người dùng có thể chỉnh từng khoảng ngưỡng bằng \textbf{RangeSlider}. Khi kết thúc thao tác, app chỉ gửi những giá trị thay đổi lên ThingsBoard . Các ngưỡng này được lưu trong shared attributes và được gateway chuyển tiếp xuống node.
+
+Sau mỗi lần nhận telemetry mới, app kiểm tra cảnh báo. . Để tránh gửi trùng lặp liên tục, app lưu danh sách cảnh báo đang hoạt động; chỉ khi trạng thái trở về bình thường rồi vượt ngưỡng lại thì cảnh báo mới được gửi tiếp.
+
+
+\begin{figure}[h!]
+    \centering
+
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapter5/image/manual-threshold.png}
+        \caption*{(a) Màn hình ngưỡng ở chế độ Manual}
+    \end{minipage}
+    \hspace{0.04\textwidth}
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapter5/image/auto-threshold.png}
+        \caption*{(b) Màn hình ngưỡng ở chế độ Auto}
+    \end{minipage}
+
+    \caption{Minh họa màn hình điều chỉnh ngưỡng cảm biến ở chế độ Manual và Auto}
+    \label{fig:app_threshold}
+\end{figure}
+
+
+
+

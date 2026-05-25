@@ -1,0 +1,27 @@
+\section{Kết quả thi công mạch node}
+Sau khi hoàn thiện các khối phần cứng, mạch node được lắp ráp theo sơ đồ thiết kế đã trình bày ở các phần trước. Quá trình đi dây mạch PCB cần một số lưu ý như : các tụ lọc nguồn được được đặt gần với ic và ngoại vi, quá trình đi dây sao cho hạn chế bắn via sang lớp dưới , đổ GND sao cho kín mạch,  ... . Hình \ref{fig:ket_qua_mach_node} trình bày kết quả thiết kế PCB, mô hình 3D và mạch thực tế sau khi thi công. Mạch node đã được kiểm tra sơ bộ về mặt phần cứng, đảm bảo các nguồn điện ổn định, giao tiếp giữa vi điều khiển và các module cảm biến, LoRa hoạt động đúng chức năng trước khi tiến hành lập trình và kiểm thử phần mềm.   
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapter4/image/PCB.png}
+        \caption{Thiết kế PCB.}
+        \label{fig:pcb_node}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapter4/image/3D.png}
+        \caption{Mô hình 3D.}
+        \label{fig:3d_node}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapter4/image/machthucte.png}
+        \caption{Mạch thực tế.}
+        \label{fig:mach_thuc_te}
+    \end{subfigure}
+    \caption{Kết quả thiết kế và thi công mạch node.}
+    \label{fig:ket_qua_mach_node}
+\end{figure}

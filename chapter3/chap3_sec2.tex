@@ -1,0 +1,29 @@
+\section{Cây trồng thủy canh và các thông số chăm sóc}
+Cây trồng thủy canh (Ví dụ như cây trầu bà, lan ý, lưỡi hổ, ...)  là loài cây nội thất phổ biến có khả năng thích nghi tương đối tốt trong nhà. Tài liệu chăm sóc cây cho thấy cây trồng thủy canh có thể sống trong điều kiện ánh sáng yếu, song cây sinh trưởng  tốt hơn khi nhận ánh sáng gián tiếp; cây cũng ưa môi trường ấm, ẩm và cần tránh ánh nắng trực tiếp mạnh \cite{peace_lily_care_bhg}. Những đặc điểm này phù hợp với căn hộ chung cư, nơi cây thường được đặt ở gần cửa sổ, ban công có che chắn hoặc khu vực sinh hoạt có ánh sáng khuếch tán.
+
+Về vai trò đối với IAQ, cây trồng thủy canh cần được nhìn nhận một cách chính xác. Cây có thể là thành phần hỗ trợ trong hệ kiểm soát môi trường, nhưng không thay thế thông gió, máy lọc không khí hoặc các thiết bị xử lý ô nhiễm chuyên dụng. Tài liệu về hệ thủy canh cho IAQ xếp cây trồng thủy canh vào nhóm cây có tiềm năng hỗ trợ hấp thụ CO2 và các chất có hại; khi kết hợp với IoT, các thông số như CO2, nhiệt độ, độ ẩm, ánh sáng và dinh dưỡng có thể được theo dõi nhằm duy trì điều kiện sinh trưởng ổn định cho cây \cite{hydroponic_iaq_survey}. Vì vậy, khóa luận sử dụng IoT để giám sát cây trồng thủy canh như một phần của môi trường sống, đồng thời liên hệ dữ liệu chăm sóc cây với dữ liệu IAQ xung quanh.
+
+\subsection{TDS và pH}
+TDS biểu thị tổng lượng chất rắn hòa tan trong nước hoặc dung dịch dinh dưỡng. Trong thủy canh, EC thường được sử dụng như đại lượng quản lý dinh dưỡng vì các muối hòa tan tạo thành ion và làm thay đổi khả năng dẫn điện của dung dịch. EC quá cao có thể gây stress thẩm thấu, mất cân bằng dinh dưỡng hoặc độc ion; ngược lại, EC quá thấp thường phản ánh tình trạng dung dịch nghèo dinh dưỡng \cite{singh_hydroponics_ph_ec}. Trong nguyên mẫu của khóa luận, cảm biến TDS được dùng như một chỉ báo thực dụng để phát hiện dung dịch quá loãng hoặc quá đậm, từ đó gửi cảnh báo về telegram tới người dùng.Người dùng có thể thay nước, bổ sung nước hoặc kiểm tra lại dung dịch dinh dưỡng.
+
+Một số công thức chuyển đổi phổ biến sử dụng hệ số khoảng 500 ppm - 700 ppm để đổi từ EC sang TDS (mg/L) \cite{waternitylab_ec_tds}. Với giá trị EC 1.2 dS/m, ba quy ước quốc tế cho TDS sẽ cho kết quả xấp xỉ như sau: theo thang US 500 ppm thì TDS = 600 mg/L, theo thang châu Âu/ISO 640 ppm thì TDS = 768 mg/L, và theo thang Úc 700 ppm thì TDS = 840 mg/L. Vì cảm biến TDS thường dễ áp dụng trực tiếp và EC cho phép theo dõi chính xác hơn độ đậm đặc muối, việc liên hệ hai đại lượng này giúp hệ thống giám sát dinh dưỡng xác định nhanh dung dịch quá loãng hoặc quá mặn.
+
+pH phản ánh tính axit hoặc kiềm của dung dịch. Đối với cây trồng thủy canh thủy canh quy mô hộ gia đình, tài liệu hướng dẫn khuyến nghị duy trì dung dịch hơi axit, khoảng pH 6.0--6.5 \cite{peace_lily_hydro_brightlane}; trong nghiên cứu thủy canh trên \textit{hệ thực vật thủy canh}, dung dịch được duy trì ở pH 5.8 và EC 1.2 dS/m trong các thí nghiệm sinh trưởng \cite{peace_lily_ec_ppf}. Trong nhiều hệ thủy canh, EC và TDS là hai chỉ số liên quan: EC đo khả năng dẫn điện của dung dịch, còn TDS ước tính tổng chất rắn hòa tan. 
+
+Khi pH lệch khỏi vùng phù hợp, cây vẫn có nước và ánh sáng nhưng khả năng hấp thụ một số chất dinh dưỡng có thể suy giảm. Vì vậy, đo pH giúp hệ thống đánh giá trạng thái dung dịch và đưa ra cảnh báo chăm sóc cây kịp thời hơn.
+
+\subsection{Ánh sáng và CO2}
+Ánh sáng cung cấp năng lượng để các sắc tố quang hợp chuyển hóa lượng CO2 và nước thành đường và oxy.
+Khi cường độ ánh sáng tăng, lượng đường tạo ra tăng theo, cung cấp năng lượng cho cây phát triển. Tuy nhiên, sự gia tăng này chỉ diễn ra cho đến khi đạt "điểm bão hòa ánh sáng" – mức độ mà việc bổ sung thêm ánh sáng cũng không làm tăng tốc độ quang hợp.Như trong hình \ref{fig:co2_as},ta thấy, khi tăng ánh sáng đến một mức độ nào đó, mức độ quang hợp của cây gần như không tăng thêm.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{chapter3/imagee/co2_as.png}
+    \caption{Biểu đồ minh họa mối quan hệ giữa cường độ ánh sáng, nồng độ CO2 và tốc độ quang hợp .Nguồn: \cite{runkle_photosynthesis}}
+    \label{fig:co2_as}
+\end{figure}    
+Bên cạnh ánh sáng, nồng độ CO2 cũng quyết định mức độ quang hợp.
+Như hình \ref{fig:co2_as} ta thấy, khi nồng độ CO2 cao (khoảng 1.000 ppm) giúp cây sử dụng ánh sáng hiệu quả hơn và đẩy mức bão hòa ánh sáng lên cao , giúp thúc đẩy quá trình quang hợp và tạo O2 nhiều hơn \cite{runkle_photosynthesis}. Điều này rất phù hợp với môi trường căn hộ chung cư, nơi ánh sáng thường yếu và CO2 có thể tích tụ nhanh chóng.
+Việc theo dõi và điều chỉnh ngưỡng ánh sáng và CO2 phù hợp  giúp hệ thống điều chỉnh môi trường để tối ưu hóa khả năng quang hợp , phát triển của cây và vừa cải thiện IAQ.
+
+\subsection{Liên hệ giữa chăm sóc cây và IAQ}
+Trong hệ thống đề xuất, dữ liệu chăm sóc cây và dữ liệu IAQ không được xử lý như hai nhóm thông tin tách rời. Ánh sáng thấp kéo dài có thể làm giảm quang hợp; nhiệt độ hoặc độ ẩm không phù hợp vừa ảnh hưởng đến cây, vừa ảnh hưởng đến cảm giác tiện nghi của người sử dụng. Khi CO2 tăng cao, hệ thống ưu tiên gửi  cảnh báo , bật  ánh sáng giúp cây quang hợp và bật quạt; khi ánh sáng không đủ, hệ thống có thể  kích hoạt bật ánh sáng; khi độ ẩm không đủ, hệ thống có thể  kích hoạt quạt thông gió. Nhờ đó, các ngưỡng điều khiển được xây dựng để phục vụ đồng thời sức khỏe cây và chất lượng môi trường sống, thay vì chỉ tập trung vào nước và dinh dưỡng như nhiều hệ thống trồng cây thông minh đơn lẻ.

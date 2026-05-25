@@ -1,0 +1,123 @@
+﻿\section{Thiết kế firmware gateway ESP32 và ThingsBoard}
+Gateway ESP32 là cầu nối giữa mạng LoRa cục bộ và nền tảng ThingsBoard. Gateway sử dụng Wi-Fi để kết nối Internet, dùng MQTT  để gửi telemetry và nhận lệnh RPC/shared attributes, đồng thời sử dụng module LoRa 433 MHz để giao tiếp với node. 
+\subsection{Chu trình hoạt động của gateway}
+Khi khởi động, gateway thực hiện ba bước: kết nối Wi-Fi, khởi tạo LoRa và kết nối ThingsBoard bằng access token của thiết bị. Sau khi kết nối cloud thành công, gateway đăng ký nhận RPC điều khiển relay và đăng ký theo dõi các shared attributes cấu hình. Gateway cũng gửi bản tin \textbf{sensor} xuống node theo chu kỳ 20 giây để yêu cầu dữ liệu mới.
+
+Khi nhận được gói telemetry từ node, gateway tách từng trường theo nhãn \textbf{temperature}, \textbf{humidity}, \textbf{tdsValue}, \textbf{lightValue}, \textbf{co2Value}, \textbf{phValue}, \textbf{relay1State} và \textbf{relay2State}. Sau đó gateway tạo JSON telemetry và gửi lên ThingsBoard. Nếu gói tin thiếu trường hoặc sai định dạng, gateway ghi log lỗi và không gửi dữ liệu không hợp lệ lên cloud.
+
+Đối với shared attributes, khi người dùng thay đổi các ngưỡng cảm biến hoặc nhiệt độ điều hòa trên ứng dụng, ThingsBoard sẽ gửi giá trị mới xuống gateway. Gateway sau đó đóng gói thành lệnh config và truyền tiếp xuống node qua LoRa để node cập nhật cấu hình.
+
+Đối với RPC, gateway nhận các lệnh điều khiển tức thời như bật/tắt relay từ ThingsBoard. Sau khi nhận lệnh, gateway chuyển lệnh đó thành gói tin LoRa và gửi xuống node. Khi node thực hiện xong, node phản hồi ack về gateway để xác nhận lệnh đã được xử lý. Nhờ đó, gateway đảm nhiệm cả hai chiều truyền thông: gửi dữ liệu cảm biến lên cloud và chuyển lệnh điều khiển từ cloud xuống node.
+
+\subsection{Xử lý dữ liệu telemetry }
+{\raggedright \textbf{Thuật toán firmware xử lý telemetry tại gateway}\par}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{chapter5/flowchart/sensor_packet_flow.pdf}
+    \caption{Lưu đồ xử lý telemetry tại gateway}
+    \label{fig:sensor_packet_flow}
+\end{figure}
+Dựa vào hình \ref{fig:sensor_packet_flow}, thuật toán xử lý telemetry tại gateway gồm các bước sau:
+\begin{itemize}
+
+\item Gửi lệnh: Hệ thống gửi yêu cầu lấy dữ liệu (sensor) qua LoRa tới Node. Nếu gửi lỗi thì dừng.
+\item Chờ phản hồi: Chờ dữ liệu trả về tối đa 20 giây. Nếu quá hạn thì báo lỗi (log timeout) và dừng.
+\item Kiểm tra: Nếu nhận được dữ liệu, kiểm tra tính hợp lệ của gói tin. Nếu sai định dạng thì báo lỗi (log invalid).
+\item Đẩy dữ liệu: Nếu gói tin hợp lệ, đóng gói dữ liệu thành chuẩn JSON và đẩy lên máy chủ ThingsBoard.
+\end{itemize}
+
+{\raggedright \textbf{Các trường dữ liệu telemetry}\par}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{chapter5/image/temertry.png}
+    \caption{Mô hình telemetry trên ThingsBoard}
+    \label{fig:telemetry_model}
+\end{figure}
+%  Các telemetry được gửi lên bằng khóa chữ hoa để đồng bộ với app Flutter. Bảng dưới đây là mô hình dữ liệu thực tế của hệ thống.
+
+
+
+Việc thống nhất khóa telemetry là yêu cầu quan trọng vì app Flutter lấy dữ liệu realtime từ ThingsBoard và ánh xạ trực tiếp theo key. Trong app, các sensor có mã \textbf{TDS}, \textbf{PH}, \textbf{LIGHT}, \textbf{CO2}, \textbf{TEMPERATURE} ,\textbf{HUMIDITY}...; do đó gateway phải gửi đúng các key tương ứng để giao diện cập nhật ngay khi có dữ liệu mới như hình \ref{fig:telemetry_model}.
+\newpage
+\subsection{Xử lý Shared attributes}
+{\raggedright \textbf{Thuật toán firmware shared attributes}\par}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{chapter5/flowchart/shared_config_flow.pdf}
+    \caption{Lưu đồ cập nhật cấu hình shared attributes xuống node}
+    \label{fig:shared_config_flow}
+\end{figure}
+Hình \ref{fig:shared_config_flow} mô tả lưu đồ thuật toán xử lý shared attributes. Gồm các bước sau:
+
+\begin{itemize}
+\item Với loại dữ liệu là resquest config, gateway sẽ cập nhật tất cả các shared attributes mới nhận được từ ThingsBoard mà app gửi lên vào biến cấu hình cục bộ, sau đó gửi qua lệnh config tới node. Điều này giúp đồng bộ dữ liệu giữa node và app khi node reset hoặc mới khởi động.
+\item Với loại dữ liệu là update, gateway chỉ  cập nhật các biến shared attributes thay đổi vào biến cục bộ , sau đó gửi qua lệnh config tới node. Luồng này sử dụng khi người dùng thay đổi ngưỡng trên app.
+
+\item Sau khi gửi lệnh config tới node qua lora , gateway sẽ đợi node phản hồi ack để xác nhận node đã nhận và cập nhật cấu hình mới. Nếu không nhận được ack trong thời gian chờ thì gateway sẽ ghi log lỗi timeout và có thể thử gửi lại lệnh config.
+\textbf{config} theo định dạng mà node hiểu.
+
+\end{itemize}
+{\raggedright \textbf{Các trường shared attributes}\par}
+Ngoài telemetry, ThingsBoard còn lưu các shared attributes để app, gateway  dùng chung cấu hình vận hành. Người dùng thay đổi các ngưỡng trên app; app gửi shared attributes lên ThingsBoard; gateway nhận thay đổi và đóng gói thành lệnh \textbf{config} gửi xuống node qua LoRa. 
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{chapter5/image/shared.png}
+    \caption{shared attributes cấu hình trên ThingsBoard}
+    \label{fig:shared_attributes}
+\end{figure}
+
+
+
+\newpage
+
+\subsection{Điều khiển RPC}
+{\raggedright \textbf{Thuật toán firmware RPC}\par}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{chapter5/flowchart/rpc_relay_flow.pdf}
+    \caption{Lưu đồ RPC điều khiển relay}
+    \label{fig:rpc_relay_flow}
+\end{figure}
+Hình \ref{fig:rpc_relay_flow} mô tả lưu đồ thuật toán xử lý RPC điều khiển relay. Gồm các bước sau:
+\begin{itemize} 
+\item Hệ thống nhận lệnh RPC từ ThingsBoard và phân loại thiết bị mục tiêu (quạt hoặc đèn) để xử lý dữ liệu tương ứng.
+\item Gửi lệnh điều khiển: Gửi lệnh Bật/Tắt (On/Off) xuống Node thông qua sóng LoRa.
+\item  Chờ xác nhận: Hệ thống chờ tín hiệu phản hồi (ACK) từ Node.
+\item  Nếu nhận được ACK, báo log đã nhận được ACK (Return acknowledged = true).
+\item Nếu không nhận được ACK, báo lỗi thực thi lệnh (Return acknowledged = false).
+\end{itemize}
+{\raggedright \textbf{Hàm RPC}\par}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth,height=0.2\textheight,keepaspectratio]{chapter5/image/RPC.png}
+    \caption{ RPC điều khiển relay trên Thingsboard}
+    \label{fig:rpc}
+\end{figure}
+App gửi RPC  đến ThingsBoard bằng các method \textbf{setRelay1Status} và 
+\textbf{setRelay2Status}
+(hình \ref{fig:rpc}). Gateway nhận RPC trong hàm đăng kí callback RPC, đổi thành lệnh LoRa \textbf{relay1-0/1} hoặc \textbf{relay2-0/1}, sau đó đợi node phản hồi \textbf{ack}. Kết quả ACK được trả lại cho ThingsBoard để app biết lệnh đã được gateway chuyển xuống node.
+
+
+
+
+% \subsection{Cảnh báo và giám sát}
+% Hệ thống sử dụng đồng thời dashboard ThingsBoard và app Flutter để giám sát. ThingsBoard lưu chuỗi thời gian telemetry, còn app hiển thị giá trị mới nhất và tự kiểm tra ngưỡng để gửi cảnh báo Telegram. Các cảnh báo trong app gồm: TDS hoặc pH ngoài khoảng cho phép, ánh sáng thấp/cao, CO$_2$ cao, nhiệt độ cao và độ ẩm cao. Cơ chế này giúp người dùng nhận thông báo ngay cả khi không mở dashboard ThingsBoard.
+
+% \subsection{Xử lý mất kết nối}
+% Gateway cần xử lý hai loại mất kết nối: mất LoRa với node và mất Internet với ThingsBoard. Khi mất LoRa, gateway không nhận được gói phản hồi sau lệnh \textbf{sensor:read} và ghi log timeout. Khi mất Wi-Fi, gateway tự kết nối lại trước khi tiếp tục vòng lặp ThingsBoard. Trong phiên bản hiện tại, dữ liệu không được lưu đệm dài hạn trên gateway; do đó hướng cải tiến là bổ sung hàng đợi cục bộ để lưu telemetry khi Internet gián đoạn.
+
+% \begin{lstlisting}[caption={Mã giả xử lý gửi telemetry tại gateway}]
+% requestTelemetryFromNode();
+% if (parseSensorPacket(packet)) {
+%     sendTelemetryJson({
+%         "TEMPERATURE": temperature,
+%         "HUMIDITY": humidity,
+%         "PH": ph,
+%         "TDS": tds,
+%         "CO2": co2,
+%         "LIGHT": light,
+%         "RL1": relay1,
+%         "RL2": relay2
+%     });
+% }
+% \end{lstlisting}

@@ -1,0 +1,46 @@
+   Chương này trình bày các cơ sở lý thuyết và công nghệ nền tảng phục vụ quá trình thiết kế hệ thống. Nội dung được triển khai theo bốn nhóm chính: (1) cơ sở lý thuyết về hệ sinh thái được nghiên cứu bao gồm chất lượng không khí trong nhà (IAQ) và điều kiện sinh trưởng của cây trồng thủy canh; (2) các chuẩn và giao thức truyền thông như LoRa, MQTT, RS485; (3) nền tảng phần cứng bao gồm vi điều khiển (Arduino Pro Mini, ESP32) và các cảm biến; và (4) nền tảng phần mềm cùng kiến trúc IoT đám mây bao gồm ThingsBoard và ứng dụng Flutter.
+
+\section{Chất lượng không khí trong nhà}
+Chất lượng không khí trong nhà (Indoor Air Quality - IAQ) phản ánh mức độ phù hợp của môi trường không khí đối với sức khỏe, sự thoải mái và hiệu quả sinh hoạt của con người. Trong căn hộ chung cư, IAQ chịu tác động đồng thời của thông gió, số người trong phòng, hoạt động nấu nướng, thiết bị điện, vật liệu nội thất, nhiệt độ, độ ẩm và thói quen sử dụng điều hòa. Do các yếu tố này thay đổi theo thời gian, việc giám sát liên tục có ý nghĩa hơn so với đánh giá cảm quan tại một thời điểm.
+
+Trong phạm vi khóa luận, nhóm thông số môi trường được giám sát gồm nhiệt độ, độ ẩm, nồng độ CO2 và ánh sáng. Nhiệt độ và độ ẩm vừa ảnh hưởng đến cảm giác tiện nghi của người sử dụng, vừa liên quan đến khả năng sinh trưởng của cây trồng thủy canh. CO2 được sử dụng như chỉ báo gián tiếp cho mức độ thông gió và mật độ người trong phòng; khi CO2 tăng cao, hệ thống có thể phát cảnh báo hoặc đề xuất bật quạt thông gió. CO2 cũng được xem xét như điều kiện quang hợp của cây trồng trong nhà.
+
+\subsection{Nhiệt độ và độ ẩm}
+Nhiệt độ quá cao hoặc quá thấp đều có thể gây khó chịu và làm tăng nhu cầu sử dụng điều hòa. Độ ẩm cao hay thấp đều ảnh hưởng không tốt đến sức khỏe con người. Tuy nhiên , không có mức độ ẩm và nhiệt độ "lý tưởng" nào phù hợp cho tất cả những người sống/làm việc trong tòa 
+
+. Mức độ ẩm tương đối có thể chấp nhận được nên nằm trong khoảng từ 30\% đến 60\% quanh năm
+. Mức độ ẩm dưới 30\% vào mùa đông và trên 60\% vào mùa hè nên được coi là không thể chấp nhận được
+. Thấp thường gây khô da, khô đường hô hấp, trong khi độ ẩm tương đối tăng cao có thể thúc đẩy sự phát triển của nấm mốc, vi khuẩn và mạt bụi, từ đó làm trầm trọng thêm các bệnh dị ứng và hen suyễn
+
+IDPH khuyến cáo nhiệt độ trong nhà vào mùa đông nên được duy trì từ 68°F đến 75°F (tương đương khoảng 20°C - 24°C)
+. Nhiệt độ vào mùa hè nên được duy trì từ 73°F đến 79°F (tương đương khoảng 23°C - 26°C)
+. Các phạm vi nhiệt độ này được coi là mức có thể chấp nhận được (thoải mái) đối với những người ít vận động hoặc chỉ hoạt động nhẹ nhàng
+\cite{idph_iaq}.
+
+Đối với cây trồng thủy canh, tài liệu chăm sóc khuyến nghị môi trường ấm, khoảng 65--80~$^\circ$F, độ ẩm từ khoảng 50\% trở lên và tránh các luồng gió nóng hoặc lạnh thổi trực tiếp vào cây \cite{peace_lily_care_bhg}. Do đó, nhiệt độ và độ ẩm không chỉ là thông số tiện nghi mà còn là cơ sở để đánh giá điều kiện chăm sóc cây trong hệ thống.
+
+\subsection{Nồng độ CO2}
+
+Carbon Dioxide (CO2) Carbon dioxide (CO2) là một thành phần bình thường của hơi thở con người
+. Nó thường được sử dụng như một công cụ sàng lọc để đánh giá xem liệu có đủ lượng không khí trong lành từ ngoài trời được đưa vào các không gian trong nhà hay không
+. Mức carbon dioxide ngoài trời thường dao động từ 300 phần triệu đến 400 phần triệu (ppm)
+. Nồng độ carbon dioxide bên trong tòa nhà thường cao hơn bên ngoài
+. Nếu nồng độ carbon dioxide trong nhà từ 1.000 ppm trở lên, rất có thể có các triệu chứng như đau đầu, mệt mỏi, kích ứng mắt và cổ họng có thể trở nên phổ biến
+.
+Bản thân carbon dioxide có thể không phải là nguyên nhân trực tiếp gây ra các triệu chứng trên; tuy nhiên, mức CO2 cao có thể là dấu hiệu cho thấy các chất ô nhiễm khác trong tòa nhà đang hiện diện ở mức độ cao và có thể là nguyên nhân khiến những người trong tòa nhà gặp vấn đề về sức khỏe
+.
+Các tòa nhà được thông gió đúng cách nên có nồng độ carbon dioxide từ 600 ppm đến 1.000 ppm, với mức trung bình của toàn bộ tầng hoặc tòa nhà là 800 ppm hoặc thấp hơn
+. Nếu nồng độ carbon dioxide trung bình trong tòa nhà được duy trì ở mức dưới 800 ppm, kết hợp với nhiệt độ và độ ẩm phù hợp, các vấn đề về chất lượng không khí trong nhà sẽ được giảm thiểu
+. Nếu nồng độ carbon dioxide lớn hơn 1.000 ppm, điều đó cho thấy rằng lượng không khí trong lành từ ngoài trời được đưa vào tòa nhà là không đầy đủ
+. Do đó, con số 1.000 ppm nên được sử dụng làm ngưỡng  để đánh giá và kiểm soát chất lượng không khí trong nhà.
+\cite{idph_iaq}.
+\subsection{Hợp chất có hại khác và giới hạn của hệ thống}
+Ngoài CO2, IAQ còn chịu ảnh hưởng bởi bụi mịn và các hợp chất có hại khác phát sinh từ vật liệu nội thất, sơn, chất tẩy rửa hoặc hoạt động nấu nướng \cite{epa_iaq}. Ví dụ như:
+
+Carbon Monoxide (Là loại khí độc sinh ra từ các quá trình đốt cháy như bếp ga, lò sưởi, khói thuốc),
+Formaldehyde (phát thải từ keo, thảm, gỗ công nghiệp) ,
+Nitrogen Dioxide  (từ bếp gas, khí đốt) ,
+Ozone  (từ máy photocopy hoặc máy lọc khí tạo ozone) ,
+Bụi mịn (PM10 và PM2.5:  có thể thâm nhập sâu vào phổi và máu)
+Khí Radon (Là loại khí phóng xạ tự nhiên thấm lên từ lòng đất và là nguyên nhân thứ hai gây ung thư phổi tại Mỹ) \cite{idph_iaq}.
+Tuy nhiên ,may mắn là một số nghiên cứu về cây trồng trong nhà cho thấy cây có thể hỗ trợ hấp thụ một phần chất ô nhiễm trong điều kiện thí nghiệm \cite{nasa_clean_air}. Đối với cây trồng thủy canh, tài liệu về hệ thủy canh cho IAQ đề cập \textit{hệ thực vật thủy canh} như loài cây có tiềm năng hỗ trợ hấp thụ CO2 và và các hợp chất có hại khi được duy trì trong điều kiện sinh trưởng phù hợp \cite{hydroponic_iaq_survey}. Tuy nhiên, nguyên mẫu của khóa luận chưa đo trực tiếp các hợp chất có hại hoặc bụi mịn; vì vậy, hệ thống tập trung vào CO2, nhiệt độ, độ ẩm, ánh sáng và các thông số chăm sóc cây như nhóm chỉ báo ban đầu cho môi trường căn hộ.

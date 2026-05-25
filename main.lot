@@ -1,0 +1,23 @@
+\babel@toc {vietnamese}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Thông số kỹ thuật của vi điều khiển ATmega328P}}{15}{table.2.1}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Thông số kỹ thuật của vi điều khiển ESP32}}{16}{table.2.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Phân rã chức năng các khối phần cứng node}}{28}{table.3.1}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Phân nhóm chân và tín hiệu trên node}}{29}{table.3.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Các giao thức sử dụng trong hệ thống}}{42}{table.4.1}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Mô hình dữ liệu chính trong ứng dụng Flutter}}{54}{table.4.2}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Ánh xạ dữ liệu ThingsBoard sang giao diện ứng dụng}}{58}{table.4.3}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Kết quả kiểm thử khối nguồn}}{62}{table.5.1}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Kết quả kiểm thử cảm biến}}{62}{table.5.2}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Kết quả kiểm thử truyền thông LoRa}}{63}{table.5.3}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Kết quả kiểm thử gateway ESP32}}{64}{table.5.4}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Kết quả kiểm thử ThingsBoard}}{65}{table.5.5}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces Kết quả kiểm thử ứng dụng Flutter}}{66}{table.5.6}%
+\contentsline {table}{\numberline {5.7}{\ignorespaces Kết quả kiểm thử điều khiển tự động}}{67}{table.5.7}%
+\contentsline {table}{\numberline {5.8}{\ignorespaces Kết quả kiểm thử cảnh báo}}{68}{table.5.8}%
+\contentsline {table}{\numberline {5.9}{\ignorespaces Kết quả kiểm thử mất kết nối}}{69}{table.5.9}%
+\addvspace {10\p@ }

@@ -1,0 +1,32 @@
+﻿\section{Các giao thức sử dụng trong hệ thống}
+
+Hệ thống sử dụng nhiều giao thức truyền thông ở các lớp khác nhau để kết nối ứng dụng, nền tảng ThingsBoard, gateway, node cảm biến và khối chấp hành. Việc phân chia giao thức theo từng lớp giúp hệ thống dễ mở rộng, dễ kiểm thử và phù hợp với đặc điểm của từng loại dữ liệu.
+
+\begin{longtable}{|p{3.7cm}|p{3.5cm}|p{6.2cm}|}
+\caption{Các giao thức sử dụng trong hệ thống}
+\label{tab:system_protocols} \\
+\hline
+\textbf{Lớp} & \textbf{Giao thức} & \textbf{Vai trò} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Lớp} & \textbf{Giao thức} & \textbf{Vai trò} \\
+\hline
+\endhead
+
+App $\leftrightarrow$ ThingsBoard & HTTPS REST & Đăng nhập, lấy telemetry, cập nhật shared attributes. \\
+\hline
+App $\leftrightarrow$ ThingsBoard & WebSocket \textbf{wss} & Nhận dữ liệu realtime. \\
+\hline
+App $\leftrightarrow$ ThingsBoard & HTTP RPC API & Gửi lệnh điều khiển relay/điều hòa. \\
+\hline
+Gateway $\leftrightarrow$ ThingsBoard & MQTT & Gửi telemetry, nhận RPC/shared attributes. \\
+\hline
+Gateway $\leftrightarrow$ Node & SPI LoRa 433 MHz & Truyền lệnh và telemetry. \\
+\hline
+Node $\leftrightarrow$ Cảm biến & Analog, I2C, RS485/Modbus & Đọc pH, TDS, CO2, ánh sáng, nhiệt độ/độ ẩm. \\
+\hline
+Node $\leftrightarrow$ Khối chấp hành & GPIO, IR raw & Điều khiển relay, điều hòa hồng ngoại. \\
+\hline
+\end{longtable}

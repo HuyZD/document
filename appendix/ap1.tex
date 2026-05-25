@@ -1,0 +1,41 @@
+
+\section{Hiệu chuẩn pH}
+Cảm biến pH cần hiệu chuẩn vì điện áp đầu ra phụ thuộc vào module đo, đầu dò và nhiệt độ. Quy trình hiệu chuẩn hai điểm:
+\begin{enumerate}
+    \item Rửa đầu dò bằng nước sạch và lau nhẹ.
+    \item Đặt đầu dò vào dung dịch chuẩn pH 7, chờ giá trị ổn định.
+    \item Ghi lại điện áp $V_7$.
+    \item Rửa đầu dò và đặt vào dung dịch chuẩn pH 4 hoặc pH 10.
+    \item Ghi lại điện áp $V_4$ hoặc $V_{10}$.
+    \item Tính hệ số tuyến tính $a$ và $b$.
+\end{enumerate}
+
+Nếu dùng hai điểm pH 7 và pH 4:
+\[
+a = \frac{7 - 4}{V_7 - V_4}
+\]
+\[
+b = 7 - a \times V_7
+\]
+Sau đó:
+\[
+pH = a \times V_{pH} + b
+\]
+
+\section{Hiệu chuẩn TDS}
+TDS cũng cần hiệu chuẩn bằng dung dịch chuẩn. Quy trình:
+\begin{enumerate}
+    \item Chuẩn bị dung dịch TDS có giá trị đã biết.
+    \item Đặt đầu dò vào dung dịch, chờ ổn định.
+    \item Ghi điện áp đầu ra.
+    \item Điều chỉnh hệ số chuyển đổi trong firmware.
+    \item Kiểm tra lại với ít nhất một mẫu khác nếu có.
+\end{enumerate}
+
+TDS chịu ảnh hưởng bởi nhiệt độ. Nếu cần chính xác hơn, firmware có thể bù nhiệt độ:
+\[
+TDS_{comp} = \frac{TDS}{1 + \alpha (T - 25)}
+\]
+Trong đó $\alpha$ là hệ số bù nhiệt độ và $T$ là nhiệt độ dung dịch.
+
+

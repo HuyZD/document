@@ -1,0 +1,25 @@
+\section{Thiết kế phần cứng gateway}
+
+Gateway đóng vai trò trung gian giữa node cảm biến và nền tảng ThingsBoard. Thiết bị nhận dữ liệu từ node thông qua LoRa, sau đó xử lý và chuyển tiếp dữ liệu lên máy chủ qua kết nối Wi-Fi. Gateway cũng nhận lệnh điều khiển hoặc cấu hình từ ứng dụng, đóng gói lại và gửi xuống node qua LoRa.
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapter4/image/sodoketnoigate.png}
+        \caption{Sơ đồ kết nối gateway.}
+        \label{fig:gateway_hardware_diagram}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapter4/image/gatethucte.png}
+        \caption{Gateway thực tế.}
+        \label{fig:gateway_actual}
+    \end{subfigure}
+    \caption{Sơ đồ phần cứng và gateway thực tế.}
+    \label{fig:gateway_hardware}
+\end{figure}
+
+ESP32  tích hợp Wi-Fi, có đủ tài nguyên xử lý cho giao tiếp mạng . Module LoRa RA-02 được kết nối với ESP32 qua SPI để truyền nhận dữ liệu không dây với node. 
+
+Hình \ref{fig:gateway_hardware} minh họa sơ đồ kết nối phần cứng của gateway và hình dạng gateway ngoài thực tế.

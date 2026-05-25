@@ -1,0 +1,154 @@
+﻿\section{Kiểm thử điều khiển tự động}
+Kịch bản kiểm thử chế độ Auto nhằm đánh giá khả năng tự động điều khiển thiết bị dựa trên ngưỡng cảm biến. Người dùng cấu hình các ngưỡng trên ứng dụng; các giá trị này được gửi lên ThingsBoard dưới dạng shared attributes và gateway chuyển tiếp xuống node.
+
+\begin{longtable}{|p{1.6cm}|p{4.2cm}|p{4.2cm}|p{3.8cm}|}
+\caption{Kết quả kiểm thử điều khiển tự động}
+\label{tab:auto_control_test_results} \\
+\hline
+\textbf{Mã test} & \textbf{Điều kiện tạo ra} & \textbf{Phản ứng mong muốn} & \textbf{Kết quả đạt được} \\
+\hline
+C1 & Ánh sáng thấp hơn \textbf{lightMin}. & Hệ thống bật đèn. & Đạt, relay đèn bật tự động. \\
+\hline
+C2 & Ánh sáng cao hơn ngưỡng \textbf{lightMax}. & Hệ thống tắt đèn. & Đạt, relay đèn tắt khi đủ sáng. \\
+\hline
+C3 & Độ ẩm cao hơn \textbf{humidityMax}. & Hệ thống bật quạt thông gió. & Đạt, relay quạt bật tự động. \\
+\hline
+C4 & Độ ẩm giảm dưới ngưỡng \textbf{humidityMin}. & Hệ thống tắt quạt. & Đạt, quạt tắt khi độ ẩm dưới ngưỡng tối thiểu. \\
+\hline
+C5 & CO$_2$ cao hơn \textbf{co2Max}. & Hệ thống bật quạt và đèn. & Đạt, quạt bật và đèn. \\
+\hline
+
+C7 & pH ngoài khoảng cho phép. & Hệ thống cảnh báo. & Đạt, app ghi nhận trạng thái vượt ngưỡng. \\
+\hline
+C8 & TDS ngoài khoảng cho phép. & Hệ thống cảnh báo. & Đạt, app hiển thị cảnh báo theo ngưỡng cấu hình. \\
+\hline
+\end{longtable}
+
+
+\textbf{Video minh họa quá trình kiểm thử tắt/bật quạt khi độ ẩm cao/thấp:} \href{https://drive.google.com/file/d/1Vs3XSdlyDGqe5L4fcoYOk5ySxRkFntd6/view?usp=sharing}{\textit{Video kiểm thử tắt/bật quạt khi độ ẩm cao/thấp}}.\\
+\textbf{Video minh họa quá trình kiểm thử bật quạt, đèn khi CO$_2$ vượt ngưỡng:} \href{https://drive.google.com/file/d/1CiloRyow-U23FO5TOKFo03JFDcxJXQUJ/view?usp=sharing}{\textit{Video kiểm thử bật quạt, đèn khi CO$_2$ vượt ngưỡng}}.\\
+\textbf{Video minh họa quá trình kiểm thử tắt quạt, đèn khi CO$_2$ thấp hơn ngưỡng min:}  \href{https://drive.google.com/file/d/13bmlEmQk6Z6WdzdKaIdOSvB3L9gxEHjf/view?usp=sharing}{\textit{Video kiểm thử tắt quạt, đèn khi CO$_2$ thấp hơn ngưỡng min}}.
+\section{Kiểm thử cảnh báo}
+
+Kiểm thử cảnh báo được thực hiện bằng cách tạo các điều kiện vượt ngưỡng trên cảm biến hoặc cấu hình ngưỡng thấp hơn giá trị hiện tại để xác nhận ứng dụng phát hiện bất thường và gửi cảnh báo về telegram như hình \ref{fig:warning_app}.
+\begin{figure}[h!]
+    \centering
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapter2/image/phcao.png}
+        \caption*{(a) Cảnh báo pH cao}
+    \end{minipage}
+    \hspace{0.04\textwidth}
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapter2/image/tdsthap.png}
+        \caption*{(b) Cảnh báo TDS thấp}
+    \end{minipage}
+    \caption{Minh họa màn hình ứng dụng phát cảnh báo khi thông số vượt ngưỡng}
+    \label{fig:warning_app}
+\end{figure}
+\begin{longtable}{|p{1.6cm}|p{4.2cm}|p{4.2cm}|p{3.8cm}|}
+\caption{Kết quả kiểm thử cảnh báo}
+\label{tab:warning_test_results} \\
+\hline
+\textbf{Mã test} & \textbf{Nội dung} & \textbf{Kết quả mong muốn} & \textbf{Kết quả đạt được} \\
+\hline
+W1 & CO$_2$ vượt ngưỡng. & Có cảnh báo. & Đạt, cảnh báo CO$_2$ được ghi nhận. \\
+\hline
+W2 & pH quá thấp hoặc quá cao. & Có cảnh báo. & Đạt, app cảnh báo khi pH ngoài khoảng cấu hình. \\
+\hline
+W3 & TDS quá thấp hoặc quá cao. & Có cảnh báo. & Đạt, app cảnh báo khi TDS vượt ngưỡng. \\
+\hline
+W4 & Nhiệt độ cao. & Có cảnh báo. & Đạt, trạng thái cảnh báo nhiệt độ được cập nhật. \\
+\hline
+W5 & Độ ẩm cao. & Có cảnh báo. & Đạt, hệ thống cảnh báo và điều khiển quạt theo cấu hình. \\
+\hline
+\end{longtable}
+
+
+
+\section{Kiểm thử mất kết nối}
+Mục kiểm thử này đánh giá khả năng phục hồi của hệ thống khi mất kết nối Wi-Fi, mất MQTT hoặc node không phản hồi qua LoRa.
+
+\begin{longtable}{|p{1.6cm}|p{4.2cm}|p{4.2cm}|p{3.8cm}|}
+\caption{Kết quả kiểm thử mất kết nối}
+\label{tab:connection_loss_test_results} \\
+\hline
+\textbf{Mã test} & \textbf{Nội dung} & \textbf{Kết quả mong muốn} & \textbf{Kết quả đạt được} \\
+\hline
+E1 & Mất Wi-Fi gateway. & Gateway tự kết nối lại. & Đạt, gateway reconnect khi Wi-Fi có lại. \\
+\hline
+E2 & Mất kết nối ThingsBoard MQTT. & Gateway reconnect MQTT. & Đạt, MQTT được thiết lập lại sau gián đoạn. \\
+\hline
+E3 & Node không phản hồi LoRa. & Gateway timeout và ghi log. & Đạt, gateway bỏ qua chu kỳ lỗi và tiếp tục vòng lặp sau. \\
+\hline
+E4 & Node reset. & Node khởi động lại và chờ lệnh. & Đạt, node tiếp tục nhận lệnh sau khi khởi động lại. \\
+\hline
+E5 & Gateway reset. & Gateway kết nối lại Wi-Fi, MQTT và LoRa. & Đạt, gateway khởi tạo lại đầy đủ các kết nối. \\
+\hline
+\end{longtable}
+
+\section{Kiểm thử so sánh nồng độ CO2}
+Kịch bản này được thực hiện để so sánh sự thay đổi nồng độ CO$_2$ trong hộp mô phỏng khi ở trạng thái không có nguồn phát CO$_2$ và không áp dụng hệ thống ; khi có nguồn phát CO$_2$ và không áp dụng hệ thống  ;khi có nguồn phát CO$_2$ và áp dụng hệ thống ở chế độ Auto. 
+\newpage
+{\raggedright \textbf{Không áp dụng hệ thống và không có nguồn phát CO$_2$:}\par}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{chapter2/image/test1.png}
+    \caption{Mô phỏng kiểm thử nồng độ CO$_2$ trong hộp kín khi không có nguồn phát CO$_2$ và không áp dụng hệ thống}
+    \label{fig:test1}
+\end{figure}
+
+Đặt cảm biến CO$_2$ trong hộp kín và không bật nến (không có nguồn phát CO$_2$). Quan sát nồng độ CO$_2$ trong khoảng 60 phút( Hình \ref{fig:test1}). Kết quả cho thấy nồng độ CO$_2$ duy trì ở mức ổn định, không tăng đáng kể, phản ánh điều kiện môi trường bình thường (Hình \ref{fig:co2_no_source_no_system}).
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.82\textwidth]{chapter2/image/co2_1.png}
+    \caption{Nồng độ CO$_2$ trong hộp mô phỏng khi không có nguồn phát CO$_2$ và không áp dụng hệ thống}
+    \label{fig:co2_no_source_no_system}
+\end{figure}
+\newpage
+{\raggedright \textbf{Có nguồn phát CO$_2$ và không áp dụng hệ thống:}\par}
+
+
+
+Đặt cảm biến CO$_2$ trong hộp kín và  bật nến (có nguồn phát CO$_2$). Quan sát nồng độ CO$_2$ trong khoảng 60 phút( Hình \ref{fig:test2}). Kết quả cho thấy nồng độ CO$_2$ rất cao. Trong hộp kín, nến tiêu thụ Oxi và sinh ra CO$_2$. Vì hộp kín nên CO$_2$ không thoát ra ngoài, làm nồng độ tăng nhanh từ khoảng 900 ppm lên hơn 4000 ppm. Các đoạn dao động là do nến cháy không đều, oxy giảm dần, khí nóng đối lưu  (Hình \ref{fig:co2_source_no_system}).
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.45\textwidth]{chapter2/image/test2.png}
+    \caption{Mô phỏng kiểm thử nồng độ CO$_2$ trong hộp kín khi có nguồn phát CO$_2$ và không áp dụng hệ thống}
+    \label{fig:test2}
+\end{figure}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.82\textwidth]{chapter2/image/co2_2.png}
+    \caption{Nồng độ CO$_2$ trong hộp mô phỏng khi có nguồn phát CO$_2$ và không áp dụng hệ thống}
+    \label{fig:co2_source_no_system}
+\end{figure}
+
+
+\newpage
+{\raggedright \textbf{Có nguồn phát CO$_2$ và áp dụng hệ thống ở chế độ Auto:}\par}
+\
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.4\textwidth]{chapter2/image/test3.png}
+    \caption{Mô phỏng kiểm thử nồng độ CO$_2$ trong hộp kín khi có nguồn phát CO$_2$ và áp dụng hệ thống ở chế độ Auto}
+    \label{fig:test3}
+\end{figure}
+
+
+Đặt cảm biến CO$_2$ trong hộp kín, bật nến (có nguồn phát CO$_2$) và cấu hình ngưỡng \textbf{co2Max} ở mức 1000 ppm - 2000ppm để hệ thống tự động bật quạt thông gió khi CO$_2$ vượt ngưỡng( Hình \ref{fig:test3}). Quan sát nồng độ CO$_2$ trong khoảng 60 phút. Kết quả cho thấy nồng độ CO$_2$ tăng nhanh khi bật nến. Khi vượt ngưỡng 2000ppm, hệ thống tự động kích hoạt quạt thông gió , đèn chiếu sáng cho cây làm giảm nồng độ CO$_2$ nhanh chóng xuống dưới ngưỡng. Sau đó,khi nồng độ CO$_2$ giảm dưới 1000ppm , hệ thống tắt quạt và đèn chiếu sáng.(Hình \ref{fig:co2_source_auto_system}).
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.82\textwidth]{chapter2/image/co2_3.png}
+    \caption{Nồng độ CO$_2$ trong hộp mô phỏng khi có nguồn phát CO$_2$ và áp dụng hệ thống ở chế độ Auto}
+    \label{fig:co2_source_auto_system}
+\end{figure}
+
+So sánh ba kịch bản trên cho thấy hệ thống có khả năng phát hiện nồng độ CO$_2$ cao và tự động kích hoạt quạt thông gió , đèn chiếu sáng cho cây giúp cây quang hợp để giảm nồng độ CO$_2$ về mức an toàn. Điều này chứng tỏ hệ thống có thể hỗ trợ cải thiện chất lượng không khí trong môi trường kín bằng cách điều khiển thiết bị dựa trên dữ liệu cảm biến một cách hiệu quả.
+\section{Đánh giá kết quả kiểm thử}
+Qua quá trình kiểm thử, hệ thống đã thực hiện được các chức năng chính gồm thu thập dữ liệu cảm biến, truyền dữ liệu từ node về gateway qua LoRa, gửi telemetry lên ThingsBoard, hiển thị dữ liệu trên ứng dụng Flutter và điều khiển thiết bị thông qua RPC/shared attributes. Các chức năng điều khiển tự động như bật đèn khi ánh sáng thấp, bật quạt khi độ ẩm hoặc CO$_2$ cao hoạt động đúng theo ngưỡng cấu hình.
+
+Kết quả kiểm thử so sánh CO$_2$ cho thấy khi không gian kín có nguồn phát CO$_2$, nồng độ CO$_2$ tăng rõ rệt; khi hệ thống tự động kích hoạt quạt, nồng độ CO$_2$ giảm nhanh hơn so với trường hợp chỉ ghi nhận dữ liệu. Điều này cho thấy hệ thống có khả năng hỗ trợ cải thiện thông gió và giúp người dùng theo dõi chất lượng không khí một cách trực quan hơn.
+
+Tuy nhiên, hệ thống vẫn còn một số hạn chế như phụ thuộc vào kết nối Wi-Fi của gateway, dữ liệu chưa được lưu đệm dài hạn khi mất Internet và độ chính xác cảm biến phụ thuộc vào quá trình hiệu chuẩn. Vì vậy, khi triển khai thực tế cần tiếp tục kiểm thử dài hạn, hiệu chuẩn định kỳ pH/TDS/CO$_2$ và bổ sung cơ chế lưu dữ liệu cục bộ khi gateway mất kết nối cloud.

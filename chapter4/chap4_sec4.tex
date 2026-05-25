@@ -1,0 +1,25 @@
+﻿\section{Khối giao tiếp LoRa và RS485}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{chapter4/image/khoigiaotiep.png}
+    \caption{Khối giao tiếp LoRa RA-02 và  RS485.}
+    \label{fig:communication_block}
+\end{figure}
+Khối giao tiếp trong sơ đồ gồm module LoRa RA-02 và mạch MAX485. Trong phạm vi hệ thống hiện tại, LoRa là kênh truyền chính giữa node và gateway ESP32. MAX485 được xem là kênh giao tiếp với module cảm biến nhiệt và độ ẩm sử dụng giao thức RS485.
+
+
+
+\subsection{Module LoRa RA-02}
+
+Module RA-02 được sử dụng làm khối truyền thông LoRa trong hệ thống. Đây là module LoRa giao tiếp với vi điều khiển thông qua chuẩn SPI, với các chân chính gồm \textbf{NSS}, \textbf{SCK}, \textbf{MOSI}, \textbf{MISO}, \textbf{RST} và \textbf{DIO0} như hình \ref{fig:communication_block}. Trong đó, các chân \textbf{NSS}, \textbf{SCK}, \textbf{MOSI} và \textbf{MISO} dùng cho giao tiếp SPI, chân \textbf{RST} dùng để khởi động lại module, còn chân \textbf{DIO0} được dùng để báo ngắt khi module nhận được gói tin hoặc truyền dữ liệu hoàn tất. Module RA-02 hoạt động ở mức điện áp 3.3V, do đó nguồn cấp và mức logic điều khiển cần được kiểm tra cẩn thận để tránh làm hỏng module. 
+
+LoRa được lựa chọn vì phù hợp với đặc điểm truyền dữ liệu của hệ thống. Dữ liệu từ các cảm biến như nhiệt độ, độ ẩm, CO2, ánh sáng, pH và TDS thường có dung lượng nhỏ, không yêu cầu tốc độ truyền cao và chỉ cần gửi định kỳ sau một khoảng thời gian nhất định. Một gói tin LoRa có thể chứa các giá trị đo, lệnh điều khiển hoặc thông báo trạng thái. Việc sử dụng LoRa giúp các node cảm biến đơn giản hơn, không cần kết nối trực tiếp vào mạng Internet và có thể đặt ở những vị trí xa router hơn. Vì vậy, LoRa phù hợp với mô hình node cảm biến phân tán trong hệ thống giám sát và điều khiển môi trường.
+
+
+
+\subsection{Mạch MAX485}
+MAX485 là IC chuyển đổi UART sang RS485. RS485 có ưu điểm truyền xa, chống nhiễu tốt và hỗ trợ kết nối nhiều thiết bị trên cùng bus. Trong sơ đồ hình \ref{fig:communication_block}, MAX485 có các tín hiệu điều khiển hướng truyền/nhận, đường A/B, tín hiệu data vào ra và các điện trở. 
+RS485 có đặc tính ổn định, chống nhiễu, phù hợp cảm biến công nghiệp và cảm biến dùng dây dẫn, phức tạp  khi lắp đặt trong căn hộ. 
+
+

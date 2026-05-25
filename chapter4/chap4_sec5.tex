@@ -1,0 +1,85 @@
+﻿\section{Khối cảm biến và khối actuator}
+Khối cảm biến và khối actuator là hai phần trực tiếp tương tác với môi trường căn hộ. Khối cảm biến cung cấp dữ liệu cho hệ thống đánh giá chất lượng không khí và điều kiện chăm sóc cây. Khối actuator thực hiện các lệnh điều khiển nhằm cải thiện môi trường hoặc hỗ trợ người dùng.
+
+\subsection{Khối cảm biến}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.95\textwidth]{chapter4/image/khoicambien.png}
+    \caption{Sơ đồ khối cảm biến của node.}
+    \label{fig:khoi_cam_bien}
+\end{figure}
+Sơ đồ khối cảm biến  như hình \ref{fig:khoi_cam_bien} có các đầu nối cho các module cảm biến. Chân dữ liệu cảm biến pH kết nối qua đầu header Hph; cảm biến ánh sáng qua Jas ; cảm biến TDS dùng header Htds; cảm biến  CO2 dùng header Hscd; module IR recever dùng Jrev . Thiết kế có cho cả module IR receiver hoặc chỉ dùng led nhận hồng ngoại để nhận tín hiệu hồng ngoại từ remote điều hòa. Ngoài ra, sơ đồ còn có các điện trở kéo lên cho I2C, giúp đường \textbf{SCL} và \textbf{SDA} hoạt động ổn định.
+
+
+% \begin{longtable}{|p{3.2cm}|p{3.2cm}|p{6.5cm}|}
+% \hline
+% \textbf{Cảm biến} & \textbf{Tín hiệu} & \textbf{Vai trò} \\
+% \hline
+% TDS & Analog & Theo dõi tổng chất rắn hòa tan trong nước hoặc dung dịch chăm sóc cây. \\
+% \hline
+% pH & Analog \textbf{Po} & Đánh giá độ axit/kiềm của dung dịch, hỗ trợ chăm sóc cây. \\
+% \hline
+% Ánh sáng & Analog \textbf{A} hoặc digital & Xác định điều kiện chiếu sáng cho cây và không gian sinh hoạt. \\
+% \hline
+% Nhiệt độ & I2C/digital & Đánh giá tiện nghi nhiệt và điều kiện môi trường. \\
+% \hline
+% Độ ẩm & I2C/digital & Theo dõi độ ẩm không khí, hỗ trợ cảnh báo khô hoặc ẩm cao. \\
+% \hline
+% CO2 & UART/I2C/analog tùy module & Đánh giá thông gió và mật độ người trong phòng. \\
+% \hline
+% \end{longtable}
+
+
+
+\subsection{Relay}
+
+Khối actuator trong sơ đồ có 2 relay. Mỗi relay được điều khiển thông qua transistor. Cách thiết kế này giúp Arduino không phải cấp dòng trực tiếp cho relay. Khi chân điều khiển ở mức kích hoạt, transistor dẫn, cuộn relay có dòng và tiếp điểm chuyển trạng thái.
+
+Relay dùng để điều khiển quạt, đèn . Trong ứng dụng hiện tại, RL1 điều khiển đèn và RL2 điều khiển quạt. Người dùng có thể bật/tắt relay từ ứng dụng Flutter. Node nhận lệnh qua LoRa, điều khiển relay tương ứng và gửi ACK về gateway.
+\newpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{chapter4/image/relay.png}
+    \caption{Sơ đồ khối relay của node.}
+    \label{fig:khoi_relay}
+\end{figure}
+% \begin{figure}[h!]
+%     \centering
+%     \begin{tikzpicture}[node distance=1.4cm, every node/.style={font=\small}]
+%         \node[draw, minimum width=2.4cm, minimum height=0.9cm] (pin) {Chân RLx};
+%         \node[draw, right=of pin, minimum width=2.4cm, minimum height=0.9cm] (tran) {Transistor};
+%         \node[draw, right=of tran, minimum width=2.4cm, minimum height=0.9cm] (relay) {Cuộn relay};
+%         \node[draw, right=of relay, minimum width=2.4cm, minimum height=0.9cm] (load) {Quạt/đèn};
+%         \draw[->, thick] (pin) -- (tran);
+%         \draw[->, thick] (tran) -- (relay);
+%         \draw[->, thick] (relay) -- (load);
+%         \node[below=0.4cm of relay] {Diode dập xung bảo vệ transistor};
+%     \end{tikzpicture}
+%     \caption{Nguyên lý điều khiển relay của node}
+%     \label{fig:relay_control}
+% \end{figure}
+
+\subsection{Mạch phát hồng ngoại}
+
+Khối IR gồm  LED hồng ngoại và transistor điều khiển (hình \ref{fig:khoi_ir}). Arduino tạo chuỗi xung điều chế tương ứng với mã điều khiển điều hòa. Transistor giúp cấp dòng đủ lớn cho LED IR để tăng khoảng cách phát. 
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\textwidth]{chapter4/image/hongngoai.png}
+    \caption{Sơ đồ khối mạch phát hồng ngoại của node.}
+    \label{fig:khoi_ir}
+\end{figure}
+
+Điều khiển IR có một hạn chế quan trọng: node không biết chắc điều hòa đã nhận được lệnh hay chưa, trừ khi có cảm biến phản hồi hoặc camera/IR receiver kiểm tra. Đây cũng là điểm hạn chế nhỏ của hệ thống.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\textwidth]{chapter4/image/mattatdh.png}
+    \caption{Đoạn mã điều khiển tắt điều hòa.}
+    \label{fig:code_ir_off}
+\end{figure}
+Cách điều khiển điều hòa là dùng IR receiver để thu tín hiệu từ remote điều hòa, sau đó phân tích mã IR và lưu lại(như hình \ref{fig:code_ir_off}). Khi người dùng điều khiển qua app, node sẽ phát lại mã IR tương ứng. Cách này giúp đảm bảo lệnh phát ra đúng với điều hòa đang dùng.
+Các số trong mảng là chuỗi thời gian bật/tắt LED hồng ngoại với tần số 40kHz, ví dụ:
+4344  → phát IR trong 4344 µs,
+4452  → nghỉ 4452 µs,
+468   → phát IR trong 468 µs,
+

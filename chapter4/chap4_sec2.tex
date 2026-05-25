@@ -1,0 +1,43 @@
+\section{Thiết kế khối nguồn}
+Khối nguồn là nền tảng cho toàn bộ node, hình \ref{fig:power_block} minh họa khối nguồn của node. Nguồn đầu vào từ adapter 12VDC qua jack DC hoặc header cấp nguồn. Từ nguồn đầu vào,mạch đi qua diode bảo vệ chống ngược cực và một cầu chì để bảo vệ quá dòng.Sau đó đi qua mạch LC để lọc nhiễu và ổn định điện áp. Mạch buck chuyển đổi 12V xuống 5V cấp trực tiếp cho vi điều khiển hoạt động. 
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.95\textwidth]{chapter4/image/khoinguon.png}
+    \caption{Sơ đồ khối nguồn  của node.}
+    \label{fig:power_block}
+\end{figure}
+
+Nguồn 5V được đi qua IC AMS1117 để hạ áp xuống 3.3V.Trước khi cấp 5V cho các cảm biến cũng như cấp 3.3V cho LoRa, mạch có thêm P-Channel MOSFET điều khiển để bật tắt nguồn theo lệnh từ vi điều khiển. Điều này giúp cho mạch có tính linh động, có thể tắt các nguồn không cần sử dụng. Đối với nguồn 12V dùng cho khối cảm biến nhiệt độ và độ ẩm , mạch không điều khiển trực tiếp bằng chân GPIO . Thay vào đó, tín hiệu điều khiển từ vi điều khiển được đưa qua transister NPN trung gian để  kích hoạt nguồn 12V một cách an toàn ,giúp bảo vệ vi điều khiển, hạn chế hư hỏng do quá áp và đảm bảo khả năng cấp dòng cho tải.
+% \begin{figure}[h!]
+%     \centering
+%     \begin{tikzpicture}[node distance=1.5cm, every node/.style={font=\small}]
+%         \node[draw, minimum width=2.5cm, minimum height=0.9cm] (vin) {DC Jack / 24V};
+%         \node[draw, right=of vin, minimum width=2.4cm, minimum height=0.9cm] (protect) {Diode bảo vệ};
+%         \node[draw, right=of protect, minimum width=2.4cm, minimum height=0.9cm] (buck) {Buck 5V};
+%         \node[draw, right=of buck, minimum width=2.4cm, minimum height=0.9cm] (ldo) {AMS1117 3.3V};
+%         \node[draw, below=of buck, minimum width=2.4cm, minimum height=0.9cm] (relay) {Relay / cảm biến};
+%         \node[draw, below=of ldo, minimum width=2.4cm, minimum height=0.9cm] (lora) {LoRa RA-02};
+%         \draw[->, thick] (vin) -- (protect);
+%         \draw[->, thick] (protect) -- (buck);
+%         \draw[->, thick] (buck) -- (ldo);
+%         \draw[->, thick] (buck) -- (relay);
+%         \draw[->, thick] (ldo) -- (lora);
+%     \end{tikzpicture}
+%     \caption{Luồng cấp nguồn chính của node}
+%     \label{fig:power_flow}
+% \end{figure}
+
+% \begin{longtable}{|p{3cm}|p{4cm}|p{5.8cm}|}
+% \hline
+% \textbf{Rail nguồn} & \textbf{Phụ tải chính} & \textbf{Lưu ý kiểm thử} \\
+% \hline
+% 24V hoặc nguồn vào & Adapter, đầu cấp ngoài, tải mở rộng & Kiểm tra cực tính, điện áp không tải và điện áp khi relay đóng. \\
+% \hline
+% 5V & Cảm biến, relay, transistor điều khiển, Arduino nếu bản 5V & Đo ripple khi relay hút và khi LoRa phát. \\
+% \hline
+% 3.3V & LoRa RA-02, logic mức thấp & Không cấp nhầm 5V cho module LoRa; kiểm tra dòng đỉnh khi truyền. \\
+% \hline
+% GND & Toàn bộ hệ thống & Cần nối mass chung giữa nguồn, Arduino, cảm biến, relay và LoRa. \\
+% \hline
+% \end{longtable}

@@ -1,0 +1,82 @@
+\babel@toc {vietnamese}{}\relax 
+\contentsline {chapter}{TÓM TẮT}{i}{chapter*.1}%
+\contentsline {chapter}{LỜI CẢM ƠN}{iii}{chapter*.2}%
+\contentsline {chapter}{LỜI CAM ĐOAN}{iv}{chapter*.3}%
+\contentsline {chapter}{PHÊ DUYỆT CỦA CÁN BỘ HƯỚNG DẪN}{v}{chapter*.4}%
+\contentsline {chapter}{\numberline {1}GIỚI THIỆU}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Đặt vấn đề}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Tổng quan nghiên cứu}{3}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Mục tiêu của đề tài}{5}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Đối tượng và phạm vi nghiên cứu}{6}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Phương pháp nghiên cứu}{7}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Ý nghĩa thực tiễn}{7}{section.1.6}%
+\contentsline {section}{\numberline {1.7}Bố cục khóa luận}{8}{section.1.7}%
+\contentsline {chapter}{\numberline {2}CƠ SỞ LÝ THUYẾT}{9}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Chất lượng không khí trong nhà}{9}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Nhiệt độ và độ ẩm}{10}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Nồng độ CO2}{10}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Hợp chất bay hơi và giới hạn của hệ thống}{10}{subsection.2.1.3}%
+\contentsline {section}{\numberline {2.2}Cây trồng thủy canh và các thông số chăm sóc}{11}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}TDS và pH}{11}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Ánh sáng}{12}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Liên hệ giữa chăm sóc cây và IAQ}{12}{subsection.2.2.3}%
+\contentsline {chapter}{\numberline {3}THIẾT KẾ PHẦN CỨNG }{14}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Yêu cầu thiết kế phần cứng node}{14}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Phân rã chức năng theo khối}{15}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Nguyên tắc bố trí chân và tín hiệu}{16}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Thiết kế khối nguồn}{18}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Khối vi điều khiển Arduino Pro Mini}{19}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Khối giao tiếp LoRa và RS485}{20}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Module LoRa RA-02}{21}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Mạch MAX485}{22}{subsection.3.6.2}%
+\contentsline {section}{\numberline {3.7}Khối cảm biến và khối actuator}{22}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}Khối cảm biến}{22}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.2}Relay}{23}{subsection.3.7.2}%
+\contentsline {subsection}{\numberline {3.7.3}Mạch phát hồng ngoại}{24}{subsection.3.7.3}%
+\contentsline {section}{\numberline {3.8}Kết quả thi công mạch node}{25}{section.3.8}%
+\contentsline {section}{\numberline {3.9}Thiết kế phần cứng gateway}{26}{section.3.9}%
+\contentsline {chapter}{\numberline {4}THIẾT KẾ PHẦN MỀM VÀ TRIỂN KHAI HỆ THỐNG}{27}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Kiến trúc tổng thể}{27}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Sơ đồ tuần tự luồng dữ liệu và điều khiển của hệ thống}{28}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Các giao thức sử dụng trong hệ thống}{29}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Thiết kế firmware node}{30}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Thuật toán firmware của node}{31}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Xử lý lệnh đọc cảm biến}{31}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.3}Xử lý lệnh điều khiển relay }{32}{subsection.4.4.3}%
+\contentsline {subsection}{\numberline {4.4.4}Xử lý lệnh config}{33}{subsection.4.4.4}%
+\contentsline {section}{\numberline {4.5}Thiết kế gateway ESP32 và ThingsBoard}{33}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Chu trình hoạt động của gateway}{34}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Xử lý dữ liệu telemetry }{35}{subsection.4.5.2}%
+\contentsline {subsubsection}{Thuật toán firmware xử lý temeletry tại gateway}{35}{section*.24}%
+\contentsline {subsubsection}{Các trường dữ liệu telemetry}{35}{section*.26}%
+\contentsline {subsection}{\numberline {4.5.3}Xử lý Shared attributes}{36}{subsection.4.5.3}%
+\contentsline {subsubsection}{Thuật toán firmware shared attributes}{36}{section*.28}%
+\contentsline {subsubsection}{Các trường shared attributes}{37}{section*.30}%
+\contentsline {subsection}{\numberline {4.5.4}Điều khiển RPC}{38}{subsection.4.5.4}%
+\contentsline {subsubsection}{Thuật toán firmware RPC}{38}{section*.32}%
+\contentsline {subsubsection}{Hàm RPC}{38}{section*.34}%
+\contentsline {section}{\numberline {4.6}Thiết kế ứng dụng Flutter}{39}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Mô hình dữ liệu trong app}{39}{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.6.2}Màn hình đăng nhập}{40}{subsection.4.6.2}%
+\contentsline {subsection}{\numberline {4.6.3}Màn hình Sensor}{41}{subsection.4.6.3}%
+\contentsline {subsection}{\numberline {4.6.4}Lịch sử dữ liệu cảm biến}{41}{subsection.4.6.4}%
+\contentsline {subsection}{\numberline {4.6.5}Màn hình Actuator và chế độ Manual}{42}{subsection.4.6.5}%
+\contentsline {subsection}{\numberline {4.6.6}Ánh xạ dữ liệu từ ThingsBoard sang giao diện}{43}{subsection.4.6.6}%
+\contentsline {subsection}{\numberline {4.6.7}Cấu hình ngưỡng và cảnh báo}{44}{subsection.4.6.7}%
+\contentsline {chapter}{\numberline {5}KẾT QUẢ VÀ THẢO LUẬN}{46}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Kịch bản kiểm thử}{46}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Kiểm thử đọc dữ liệu cảm biến}{47}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Kiểm thử chế độ Manual}{48}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Kiểm thử chế độ Auto và cảnh báo}{49}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Kiểm thử so sánh nồng độ CO2}{50}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Quy trình kiểm thử, vận hành và nghiệm thu}{51}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Kiểm thử tích hợp hệ thống}{51}{subsection.5.6.1}%
+\contentsline {subsection}{\numberline {5.6.2}Ngưỡng cảnh báo và luật điều khiển đề xuất}{52}{subsection.5.6.2}%
+\contentsline {subsection}{\numberline {5.6.3}Hướng dẫn vận hành}{52}{subsection.5.6.3}%
+\contentsline {subsection}{\numberline {5.6.4}Bảo trì và xử lý lỗi thường gặp}{53}{subsection.5.6.4}%
+\contentsline {subsection}{\numberline {5.6.5}Tiêu chí nghiệm thu}{54}{subsection.5.6.5}%
+\contentsline {subsection}{\numberline {5.6.6}Mẫu biên bản nghiệm thu}{54}{subsection.5.6.6}%
+\contentsline {chapter}{KẾT LUẬN}{56}{chapter*.42}%
+\contentsline {chapter}{\numberline {A}PHỤ LỤC HIỆU CHUẨN CẢM BIẾN}{58}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Hiệu chuẩn pH}{58}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Hiệu chuẩn TDS}{58}{section.A.2}%

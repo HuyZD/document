@@ -1,0 +1,68 @@
+﻿\newpage
+\section{Thiết kế firmware node}
+
+Node cảm biến được xây dựng xung quanh Arduino Pro Mini 16 MHz. Firmware trên node được tổ chức theo các khối chức năng độc lập: đọc cảm biến pH, TDS, SCD40 đo CO$_2$, TSL2561 đo ánh sáng, cảm biến RS485 đo nhiệt độ--độ ẩm, điều khiển hai relay, thu/phát LoRa và phát mã hồng ngoại cho điều hòa như hình \ref{fig:node_tree}. Cách chia module này giúp quá trình kiểm thử từng phần thuận lợi hơn và phù hợp với cấu trúc thư mục mã nguồn của dự án.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{chapter5/image/caythumucnode.png}
+    \caption{Cấu trúc thư mục mã nguồn firmware node.}
+    \label{fig:node_tree}
+\end{figure}
+\newpage
+
+
+
+\subsection{Thuật toán firmware của node}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth,height=0.95\textheight,keepaspectratio]{chapter5/flowchart/node_flowchart.pdf}
+    \caption{Lưu đồ hoạt động tổng quát của node cảm biến}
+    \label{fig:node_flowchart}
+\end{figure}
+Hình \ref{fig:node_flowchart} mô tả lưu đồ hoạt động tổng quát của node cảm biến.
+Node hoạt động như một slave , chờ gateway gửi lệnh qua lora và thực hiện theo yêu cầu lệnh.
+Node sẽ phân tách dữ liệu String nhận được từ gateway qua lora và thực hiện các hành động tương ứng.
+\subsection{Xử lý lệnh đọc cảm biến}
+Khi nhận được lệnh \textbf{sensor} từ gateway, node sẽ đọc tất cả cảm biến và gửi lại gói tin cho gateway.
+Nếu node đang ở chế độ tự động, node thực hiện các hành động sau:
+\begin{itemize}
+    \item Nếu độ ẩm vượt ngưỡng tối đa, node tạo lệnh bật quạt thông gió nếu quạt chưa bật với độ ẩm tối đa đặt đã cấu hình; khi độ ẩm giảm dưới ngưỡng tối thiểu, node tạo lệnh tắt quạt thống gió nếu quạt đang bật.
+     \item Nếu ánh sáng vượt ngưỡng tối đa thì nếu đèn đang bật thì tắt đèn; nếu ánh sáng thấp hơn ngưỡng tối thiểu thì nếu đèn đang tắt thì bật đèn.
+    \item Nếu CO$_2$ vượt ngưỡng tối đa, node ưu tiên bật cả đèn và quạt để giúp giảm nồng độ CO$_2$; nếu CO$_2$ thấp hơn ngưỡng tối thiểu thì tắt cả đèn và quạt để tiết kiệm năng lượng.
+
+\end{itemize}
+Gói tin uplink được thiết kế ở dạng chuỗi văn bản để gateway dễ phân tích. Định dạng thực tế trong firmware là:
+\begin{center}
+\textbf{temperature - <T> humidity - <H> tdsValue - <TDS> lightValue - <LUX> co2Value - <CO2> phValue - <PH> relay1State -0/1 relay2State -0/1}
+
+\end{center}
+Trong đó \textbf{T} là nhiệt độ không khí, \textbf{H} là độ ẩm tương đối, \textbf{TDS} là tổng chất rắn hòa tan, \textbf{LUX} là cường độ ánh sáng, \textbf{CO2} là nồng độ CO$_2$, \textbf{PH} là độ pH, còn hai trường cuối là trạng thái relay. Cách đặt nhãn rõ ràng giúp gateway dùng hàm tìm chuỗi theo tên trường, hạn chế phụ thuộc vào thứ tự tuyệt đối của dữ liệu.
+Hình \ref{fig:node_send_gateway} minh họa một ví dụ gói tin dữ liệu từ node gửi về gateway sau khi đọc cảm biến. Gói tin này sẽ được gateway phân tích và gửi lên ThingsBoard dưới dạng telemetry JSON để ứng dụng Flutter hiển thị theo thời gian thực.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{chapter5/image/nodesendgate.png}
+    \caption{Ví dụ gói tin dữ liệu từ node gửi về gateway.}
+    \label{fig:node_send_gateway}
+\end{figure}
+
+
+\subsection{Xử lý lệnh điều khiển relay }
+Node nhận lệnh từ gateway qua LoRa và phân loại theo tiền tố. Các lệnh quan trọng gồm:
+Khi nhận lệnh \textbf{relay1-0}, \textbf{relay1-1}, \textbf{relay2-0}, \textbf{relay2-1}, node sẽ thực hiện lệnh tắt/bật từng relay tương ứng với quạt và đèn.
+   
+
+Sau khi thực thi thành công lệnh relay, node phản hồi \textbf{ack} để gateway biết lệnh đã tới node. Nếu trong lúc node đang đọc cảm biến mà gateway gửi lệnh điều khiển relay , firmware đánh dấu \textbf{pendingSensorSend} và thực hiện hàm điều khiển relay, sau khi thực hiện xong , node sẽ thực hiện tiếp hàm đọc cảm biến và gửi gói tin đến gateway. 
+
+\subsection{Xử lý lệnh config}
+Khi nhận lệnh \textbf{config}, node sẽ thực hiện lệnh cập nhật cấu hình ngưỡng cho các cảm biến và nhiệt độ điều hòa. Hình \ref{fig:node_config} minh họa các biến ngưỡng cảm biến và nhiệt độ điều hòa mà node có thể cấu hình thông qua lệnh config.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{chapter5/image/nguongconfig.png}
+    \caption{các ngưỡng cảm biến và nhiệt độ điều hòa .}
+    \label{fig:node_config}
+\end{figure}
+
+Lệnh \textbf{config} có định dạng: \textbf{config-<parameter>-<value>}, trong đó \textbf{parameter} là tên tham số cần cấu hình (ví dụ: \textbf{mode}, \textbf{humidityMax}, \textbf{humidityMin}, \textbf{lightMax}, \textbf{lightMin}, \textbf{co2Max}, \textbf{co2Min}...)  và \textbf{value} là giá trị mới cho tham số đó. Node sẽ cập nhật giá trị cấu hình tương ứng và lưu vào bộ nhớ EEPROM để giữ nguyên sau khi khởi động lại. Sau khi cập nhật cấu hình, node phản hồi \textbf{ack} để gateway biết lệnh đã được thực thi.
+
+Khi cập nhật config nhiệt độ điều hòa là -1 thì node sẽ điều khiển tắt điều hòa, nếu nhiệt độ điều hòa là một giá trị khác -1 thì node sẽ bật điều hòa và đặt nhiệt độ điều hòa về giá trị đó.
+

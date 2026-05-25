@@ -1,0 +1,70 @@
+﻿\section{Kiểm thử gateway ESP32}
+Gateway ESP32 được kiểm thử như cầu nối giữa mạng LoRa nội bộ và ThingsBoard Cloud. Nội dung kiểm thử tập trung vào kết nối Wi-Fi, MQTT, xử lý gói LoRa, gửi telemetry và chuyển tiếp lệnh điều khiển xuống node.
+
+\begin{longtable}{|p{1.6cm}|p{4.2cm}|p{4.2cm}|p{3.8cm}|}
+\caption{Kết quả kiểm thử gateway ESP32}
+\label{tab:gateway_test_results} \\
+\hline
+\textbf{Mã test} & \textbf{Nội dung} & \textbf{Kết quả mong muốn} & \textbf{Kết quả đạt được} \\
+\hline
+G1 & ESP32 kết nối Wi-Fi. & Kết nối thành công vào mạng cấu hình. & Đạt, gateway lấy được kết nối Internet. \\
+\hline
+G2 & ESP32 kết nối ThingsBoard bằng MQTT. & Trạng thái MQTT connected. & Đạt, gateway gửi được telemetry lên cloud. \\
+\hline
+G3 & Nhận gói LoRa từ node. & Parse đúng các trường dữ liệu. & Đạt, các trường cảm biến được tách đúng key. \\
+\hline
+G4 & Gửi telemetry JSON lên ThingsBoard. & ThingsBoard hiển thị dữ liệu mới. & Đạt, dữ liệu cập nhật trên ThingsBoard và app. \\
+\hline
+G5 & Nhận shared attribute từ ThingsBoard. & Gateway gửi lệnh \textbf{config} xuống node. & Đạt, ngưỡng cấu hình được chuyển tiếp qua LoRa. \\
+\hline
+G6 & Nhận RPC điều khiển relay. & Gateway gửi lệnh relay xuống node. & Đạt, node nhận lệnh và phản hồi \textbf{ack}. \\
+\hline
+G7 & Ngắt Wi-Fi tạm thời. & Gateway tự kết nối lại khi Wi-Fi phục hồi. & Đạt, gateway reconnect và tiếp tục gửi dữ liệu. \\
+\hline
+\end{longtable}
+
+\section{Kiểm thử ThingsBoard}
+Kiểm thử ThingsBoard nhằm xác nhận nền tảng cloud nhận được telemetry từ gateway, lưu shared attributes và chuyển tiếp RPC/shared attributes cho gateway để điều khiển node.
+
+\begin{longtable}{|p{1.6cm}|p{4.2cm}|p{4.2cm}|p{3.8cm}|}
+\caption{Kết quả kiểm thử ThingsBoard}
+\label{tab:thingsboard_test_results} \\
+\hline
+\textbf{Mã test} & \textbf{Nội dung} & \textbf{Kết quả mong muốn} & \textbf{Kết quả đạt được} \\
+\hline
+TB1 & Nhận telemetry từ gateway. & Dữ liệu hiển thị trên ThingsBoard. & Đạt, các key telemetry có dữ liệu mới. \\
+\hline
+TB2 & Cập nhật shared attribute. & Giá trị được lưu và gửi xuống gateway. & Đạt, gateway nhận được giá trị cấu hình mới. \\
+\hline
+TB3 & Gửi RPC bật/tắt relay. & Gateway nhận được lệnh RPC. & Đạt, RPC được gateway xử lý và chuyển xuống node. \\
+\hline
+TB4 & Theo dõi dashboard realtime. & Dữ liệu cập nhật theo thời gian thực. & Đạt, dashboard và app cập nhật theo telemetry mới. \\
+\hline
+\end{longtable}
+
+\section{Kiểm thử ứng dụng Flutter}
+Ứng dụng Flutter được kiểm thử ở các chức năng đăng nhập, hiển thị dữ liệu cảm biến, chuyển đổi màn hình, cấu hình ngưỡng và điều khiển thiết bị thông qua ThingsBoard.
+
+\begin{longtable}{|p{1.6cm}|p{4.2cm}|p{4.2cm}|p{3.8cm}|}
+\caption{Kết quả kiểm thử ứng dụng Flutter}
+\label{tab:flutter_app_test_results} \\
+\hline
+\textbf{Mã test} & \textbf{Nội dung} & \textbf{Kết quả mong muốn} & \textbf{Kết quả đạt được} \\
+\hline
+A1 & Đăng nhập ThingsBoard. & Ứng dụng nhận JWT token. & Đạt, app đăng nhập và vào màn hình node. \\
+\hline
+A2 & Hiển thị dữ liệu cảm biến. & Giá trị đúng với latest telemetry. & Đạt, dữ liệu cảm biến hiển thị trên tab Sensor. \\
+\hline
+A3 & Chuyển tab Sensor/Actuator. & Giao diện hoạt động đúng. & Đạt, các tab chuyển đổi ổn định. \\
+\hline
+A4 & Cập nhật ngưỡng trên app. & Shared attribute được cập nhật. & Đạt, ngưỡng mới được lưu trên ThingsBoard. \\
+\hline
+A5 & Bật/tắt relay trên app. & RPC được gửi xuống gateway. & Đạt, relay phản hồi đúng thao tác. \\
+\hline
+A6 & Điều chỉnh nhiệt độ điều hòa. & Shared attribute nhiệt độ điều hòa thay đổi. & Đạt, node nhận cấu hình và phát mã IR tương ứng. \\
+\hline
+A7 & Chuyển Auto/Manual. & Chế độ điều khiển thay đổi đúng. & Đạt, logic điều khiển thay đổi theo chế độ. \\
+\hline
+\end{longtable}
+
+\textbf{Video minh họa quá trình kiểm thử chế độ Manual :} \href{https://drive.google.com/file/d/1rbhpSiWaxsfstvcuqVGTmfHz5doEJcaC/view?usp=sharing}{\textit{Video kiểm thử chế độ Manual}}.
